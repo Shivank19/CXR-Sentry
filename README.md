@@ -114,3 +114,16 @@ Use a branch for each change and open a focused pull request. Describe what chan
 <!-- ## License and support
 
 A project license has yet to be specified. Report bugs and ask usage questions in [GitHub Issues](https://github.com/Shivank19/CXR-Sentry/issues). -->
+
+## Evaluation (Person 4)
+
+`src/cxr_sentry/evaluation/` compares review-prioritization signals (NLL, semantic entropy, finding entropy, image-report disagreement and their combinations) against CheXbert-defined report errors at 10/20/30% review budgets, with paired bootstrap intervals and a Learn-then-Test risk calibration.
+
+```text
+python -m cxr_sentry.evaluation.run_eval --handoff <handoff_person4> --disagreement-dir <verifier/disagreement> --out results/<split> --split <dev|risk_cal|test>
+python -m cxr_sentry.evaluation.risk_control --handoff <handoff_person4> --disagreement-dir <verifier/disagreement> --out results/risk_control --apply-split test
+python -m cxr_sentry.evaluation.test_disagreement --raw-logits <raw_logits/test.csv> --greedy-labels <labels_greedy.csv> --calibrators <calibrator_parameters.json> --split test --out <disagreement/test.csv>
+python -m cxr_sentry.evaluation.freeze --handoff <handoff_person4> --disagreement-dir <verifier/disagreement> --calibrators <calibrator_parameters.json> --out freeze.json
+```
+
+Methods and results: `docs/evaluation.md`, `docs/final_results.md`. Synthetic end-to-end check: `python tests/check_evaluation_synthetic.py` (set `PYTHONPATH=src`). Needs numpy, pandas, scikit-learn, scipy, matplotlib.
