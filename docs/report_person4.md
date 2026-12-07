@@ -71,6 +71,14 @@ Semantic entropy is weak on its own because the generator reproduces one normal-
 
 The flagged and missed reports for each split are saved in the result folders for case-by-case review.
 
+## Additional analyses
+
+**Uncertain statements as omissions.** The generator never writes an uncertain finding, so no study has an uncertain generated statement about a reference-positive finding. The error indicator that counts such statements as omissions is therefore identical to E on the development, risk-calibration and test splits, and every result above is unchanged. As an exploratory variant, we also counted a reference-uncertain finding that the generator denies or omits as an error. Errors then rise from 98 to 118 on test. At the 20% budget on test, Q captures 49.2% of errors, against 46.6% for both D and NLL, 34.7% for S, 24.6% for F and 19.8% for random selection. On the development split, NLL (47.5%) and D (46.2%) are slightly ahead of Q (45.0%), so the ranking of the top methods is not stable.
+
+**Clinical finding agreement.** We compared the labels of the greedy and reference reports for the five findings, counting a finding as positive when CheXbert says positive. The reference reports contain 119 positive findings across the 550 test studies, and the generator produced 1. Recall and F1 are 0 for atelectasis, cardiomegaly, consolidation and edema, and kappa is about 0 for every finding. Agreement looks high (accuracy of positive against not positive 0.956, exact-state agreement 0.676) only because most findings are negative or unmentioned. The generator behaves almost as a normal-report template, which also explains the weak semantic entropy.
+
+**Failure-case review (development split).** Greedy report text was available for the development split only, so the manual review uses its top-ranked 20% by Q. Of 20 false alarms, 16 pair a normal reference with the identical normal template. Of 20 missed errors, 12 involve cardiomegaly, and in 7 of the 20 the reference text has no clear positive wording for the missed finding, so these may be CheXbert labelling artefacts. The review sheet in the repository has columns for the reviewer's verdict on each case; these checks are automatic and are not yet confirmed by hand.
+
 ## Limitations and reproducibility
 
 The results rest on a proxy for report errors and on a small sample, so they show how well each signal predicts disagreement with the reference report, not clinical harm.
