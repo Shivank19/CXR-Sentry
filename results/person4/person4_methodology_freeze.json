@@ -1,0 +1,85 @@
+{
+  "created": "2026-12-05T05:47:55.911768+00:00",
+  "choices": {
+    "findings": [
+      "Atelectasis",
+      "Cardiomegaly",
+      "Consolidation",
+      "Edema",
+      "Pleural Effusion"
+    ],
+    "error_E": "any unsupported (draft positive, ref negative/not_mentioned) or omission (ref positive, draft negative/not_mentioned); uncertain excluded",
+    "scores": {
+      "nll": "greedy mean token NLL",
+      "S": "normalized semantic entropy",
+      "F": "mean finding-state entropy",
+      "D": "Person 2 primary disagreement (cardiomegaly), calibrated"
+    },
+    "normalisation": "empirical percentile (mid-rank ties) fitted on dev only",
+    "Q_primary": "(pct(S) + pct(D)) / 2  (proposal 4.5)",
+    "secondary": {
+      "combined3": "mean pct(S, D, F)",
+      "combined4": "mean pct(NLL, S, F, D)"
+    },
+    "budgets": [
+      0.1,
+      0.2,
+      0.3
+    ],
+    "primary_budget": 0.2,
+    "tie_break": "fixed per-study random key, seed 0",
+    "bootstrap": {
+      "reps": 1000,
+      "seed": 0,
+      "level": 0.95,
+      "paired": true
+    },
+    "risk_control": {
+      "method": "fixed-sequence binomial LTT on risk_cal, candidates = dev quantiles 0.05..0.95",
+      "alphas": [
+        0.1,
+        0.12,
+        0.15
+      ],
+      "delta": 0.1,
+      "score": "Q"
+    },
+    "test_policy": "evaluated once, no setting changed after viewing test results"
+  },
+  "code_sha256": {
+    "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "budget.py": "7cff61b63f9c2fdbb0fcf99a1ca66b37bbfb559c4b1d8db77c06fca81f510236",
+    "errors.py": "25de52ab48c1ec0c928d03468ef9ec9bfa9889e20946e1850a8c00704a88706b",
+    "freeze.py": "d50f18505cd714a90be7aef003eb8fdabaddaddb65220c3d70aaa1b266127ffc",
+    "risk_control.py": "b5610a16d4083ac58f7f664639286c5e4dec98f1cb67681569dd1cb2fd960bb5",
+    "run_eval.py": "6c4054bdf05e6233e7d93f3631705f208f6a02a3e0036d8b2148e4ebdb8613b2",
+    "scoring.py": "a25b4fbd66793c967663eec779cbb3eb893a25afadb8f74f298f8ce51ac24af6",
+    "test_disagreement.py": "8930885a70465da2cac3a45e5a855d607a103bd5893bb769716d9175953ebeeb"
+  },
+  "input_sha256": {
+    "handoff_person4/auto_review_dev.csv": "68787bbf40756db9dc695d4f4872c425158513497a972cfdf91d0e8240ee175a",
+    "handoff_person4/generator_overlap.csv": "c328eb9a0fc27870e3663e450b45a7788d6327c7e75c5ed4d44c96158bb00fa2",
+    "handoff_person4/inspection_dev.csv": "a14f17cc54f4b5fdce9db0d43f30c23f99036b53458672d7842de0a233019c09",
+    "handoff_person4/labels_greedy.csv": "82909283338680f576c83c2c2f9095dd6718a6718a8e993b198eaecc44d7c623",
+    "handoff_person4/labels_reference.csv": "7194f442aebff1433558da716b1609e9403c0c68aa0a7b9ebb7a12e887ed260b",
+    "handoff_person4/labels_samples_dev_t0.7_p0.90.csv": "601a49b652e2d27924699baf4757e89f439a3d4199aa260e384cae7400673d55",
+    "handoff_person4/labels_samples_risk_cal_t0.7_p0.90.csv": "a7b61652199efa3e7031fc35a0538dcf877d33d7ec5ebd7116f475efe0f99806",
+    "handoff_person4/labels_samples_test_t0.7_p0.90.csv": "cbc08a903b22b839cb23d8bc40071b7fffe257daa4e36016e2b59af36ee9762e",
+    "handoff_person4/samples_dev_t0.7_p0.90.csv": "56dd140a8b01579c5f028becd9c4aef2603165caa25fa2426d746561a311e48f",
+    "handoff_person4/samples_risk_cal_t0.7_p0.90.csv": "ea9e1917be2d917d795e2f8874a0e74aee05168433c945037c3b533cda6bbf55",
+    "handoff_person4/samples_test_t0.7_p0.90.csv": "de7f774cdae9649cc61c1fcd0bb8826a788335a8d8eff116d0030092844c7251",
+    "handoff_person4/sensitivity_dev.csv": "932be33712d2abc9c409918457098dd6a24ba0ac711dd4d8c6fb625faefeb1ee",
+    "handoff_person4/uncertainty_dev_t0.7_p0.90.csv": "fffcb98396c6cdb9d812a5a768d60c76b6cd35a1e5a1cab75ef3701a986ac759",
+    "handoff_person4/uncertainty_risk_cal_t0.7_p0.90.csv": "e83213006c95f4c07ed84061804b4eef5a03d3838ce0bdcd63b8b158fc9b5392",
+    "handoff_person4/uncertainty_test_t0.7_p0.90.csv": "f9097566f68180214a718d99eec332222d85fd905c83f7654f9e27d25a7e5836",
+    "handoff_person4/auto_review_summary.json": "b3aedda7deccb9c0f409ed9a25afe62163e6681ec23ae037b52163f8ba7801aa",
+    "handoff_person4/frozen_sampling_settings.json": "2ed944a484711b7c5afbb4fcaf57d0648389d2d586a697f0df1b106dd1fc766b",
+    "disagreement/dev.csv": "7c4739e66af2ee661290e31e6626ca84026f03a558db7cfc35dbee85810a368b",
+    "disagreement/disagreement_score_summary.csv": "e082df64a1283c23a1e93459acf31ae0f09571f2dd9b651be49712396a049333",
+    "disagreement/prob_cal.csv": "5a525150d1f719751d090c19d2eeafddad17023caafb0c0f5ad9567c82178bb5",
+    "disagreement/risk_cal.csv": "37c734477d6c18e472749d80a067cdf99ccf719a0f18feff70eeecb0024e0a9b",
+    "disagreement/train.csv": "e317533fc4cd9f3d51c18af830836770afc44b46cf1ada5bab6361764ddfb75e",
+    "calibration/calibrator_parameters.json": "81b1a092c5608449a7bc65b5c9d005df70ca30b68a8448dc0e72208ec77d5601"
+  },
+  "test_accessed_before_freeze": false
+}
