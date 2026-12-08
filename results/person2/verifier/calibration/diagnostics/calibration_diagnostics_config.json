@@ -1,0 +1,110 @@
+{
+    "diagnostic_split": "prob_cal",
+    "primary_findings": [
+        "cardiomegaly"
+    ],
+    "exploratory_findings": [
+        "pleural_effusion"
+    ],
+    "total_records": 550,
+    "unique_studies": 343,
+    "methods": [
+        "uncalibrated",
+        "calibrated_in_sample",
+        "calibrated_oof",
+        "prevalence_oof"
+    ],
+    "cross_validation": {
+        "method": "StratifiedKFold",
+        "n_splits": 5,
+        "shuffle": true,
+        "random_state": 42,
+        "finding_specific": true,
+        "fold_specific_prevalence_baseline": true
+    },
+    "calibration_estimator": {
+        "name": "LogisticRegression",
+        "penalty": "l2",
+        "C": 1.0,
+        "solver": "lbfgs",
+        "fit_intercept": true,
+        "class_weight": null,
+        "max_iter": 1000,
+        "tol": 1e-10
+    },
+    "reliability": {
+        "number_of_bins": 5,
+        "binning": "equal_width",
+        "empty_bin_metrics": null,
+        "empty_bins_excluded_from_ece": true
+    },
+    "comparison": [
+        {
+            "finding": "cardiomegaly",
+            "calibration_usage": "primary",
+            "raw_brier": 0.1309362519994099,
+            "in_sample_brier": 0.10512755833067652,
+            "oof_brier": 0.10582113104514937,
+            "oof_brier_improvement": 0.025115120954260522,
+            "raw_log_loss": 0.41746317765492386,
+            "oof_log_loss": 0.35255768060178977,
+            "oof_log_loss_improvement": 0.06490549705313409,
+            "raw_ece": 0.10838810555411194,
+            "oof_ece": 0.005418951873357677,
+            "oof_ece_improvement": 0.10296915368075425,
+            "oof_prevalence_brier": 0.11994883570535166
+        },
+        {
+            "finding": "pleural_effusion",
+            "calibration_usage": "exploratory",
+            "raw_brier": 0.10475056601403594,
+            "in_sample_brier": 0.03310246369411067,
+            "oof_brier": 0.033902637644819815,
+            "oof_brier_improvement": 0.07084792836921613,
+            "raw_log_loss": 0.3139305088931676,
+            "oof_log_loss": 0.1241228422563151,
+            "oof_log_loss_improvement": 0.1898076666368525,
+            "raw_ece": 0.1784809215542827,
+            "oof_ece": 0.0018802535705887524,
+            "oof_ece_improvement": 0.17660066798369395,
+            "oof_prevalence_brier": 0.040107084627972994
+        }
+    ],
+    "calibrator_parameters_sha256": "81b1a092c5608449a7bc65b5c9d005df70ca30b68a8448dc0e72208ec77d5601",
+    "input_sha256": {
+        "outputs/verifier/calibration/calibration_targets.csv": "0b6025cdfb79d1c86a34eda7f9d38aaa9c8332800682e4155aee045791f6ea5a",
+        "outputs/verifier/calibration/calibration_target_config.json": "ebebbbcf0d78b1c716905fc01743e0a59916f622253e8685ea130742d3a1657c",
+        "outputs/verifier/calibration/calibrator_parameters.json": "81b1a092c5608449a7bc65b5c9d005df70ca30b68a8448dc0e72208ec77d5601",
+        "src/40.fit_probability_calibrators.py": "230372c10666bc68002571399c18f6e019e94f77d9a68b84d684f02c9d3c1a32"
+    },
+    "output_sha256": {
+        "calibration_metrics.csv": "dad53cb2ebbf4a2d976ec614496e4d1c66cbac097113b426356ab11c739c1ff9",
+        "calibration_comparison.csv": "54824aba718416d02cf6c26e7e4ba0ec37151ca4828c1f5f36e85355ff7a3487",
+        "reliability_bins.csv": "bb6bc54ca94baaddb95037778abbc1bd8eee56708b649118b6e23d9201c64f1a",
+        "cross_validation_folds.csv": "ad7e84ff304f3c39f213964f9f015ce3a0c43b4f0897a22b228503e65c9d78ac",
+        "calibration_predictions.csv": "e59abed1732d1cb12a713a1696c8cb6f4bfde364f5d841205b39bfe37beccb4b",
+        "reliability_cardiomegaly.svg": "a8192e71b9d188b432046aa0295a7250d58e2ef43754755ea42850805778c470",
+        "reliability_pleural_effusion.svg": "21116a6d52a2618490df879241415e26485dd2fd85c01e177a010d09b05c4f29"
+    },
+    "script_sha256": "ecdd04b6baef1d8d0c8b9fbc6e68491b3f7a2408c1b53cf337990b8f3871b167",
+    "software": {
+        "numpy": "2.4.6",
+        "pandas": "3.1.1",
+        "scikit_learn": "1.9.1",
+        "scipy": "1.17.1"
+    },
+    "limitations": [
+        "Reference labels are report-derived proxy targets.",
+        "In-sample diagnostics may be optimistic.",
+        "Out-of-fold diagnostics are internal estimates.",
+        "Out-of-fold discrimination may change because different calibrators are fitted across folds.",
+        "Pleural effusion has limited positive support.",
+        "Calibration is fitted on explicitly mentioned positive and negative reference states."
+    ],
+    "final_calibrators_modified": false,
+    "hyperparameter_tuning_performed": false,
+    "calibration_diagnostics_performed": true,
+    "final_evaluation_performed": false,
+    "test_accessed": false,
+    "validation_passed": true
+}

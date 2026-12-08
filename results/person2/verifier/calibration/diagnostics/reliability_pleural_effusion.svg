@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="610" viewBox="0 0 760 610">
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="Arial, sans-serif" fill="#172033">
+<text x="95" y="30" font-size="21" font-weight="bold">Pleural Effusion: reliability diagram</text>
+<text x="95" y="50" font-size="12" fill="#64748b">Probability calibration partition</text>
+<line x1="95.0" y1="70" x2="95.0" y2="470" stroke="#e2e8f0"/>
+<line x1="95" y1="470.0" x2="495" y2="470.0" stroke="#e2e8f0"/>
+<text x="95.0" y="492" text-anchor="middle" font-size="12">0.0</text>
+<text x="83" y="474.0" text-anchor="end" font-size="12">0.0</text>
+<line x1="175.0" y1="70" x2="175.0" y2="470" stroke="#e2e8f0"/>
+<line x1="95" y1="390.0" x2="495" y2="390.0" stroke="#e2e8f0"/>
+<text x="175.0" y="492" text-anchor="middle" font-size="12">0.2</text>
+<text x="83" y="394.0" text-anchor="end" font-size="12">0.2</text>
+<line x1="255.0" y1="70" x2="255.0" y2="470" stroke="#e2e8f0"/>
+<line x1="95" y1="310.0" x2="495" y2="310.0" stroke="#e2e8f0"/>
+<text x="255.0" y="492" text-anchor="middle" font-size="12">0.4</text>
+<text x="83" y="314.0" text-anchor="end" font-size="12">0.4</text>
+<line x1="335.0" y1="70" x2="335.0" y2="470" stroke="#e2e8f0"/>
+<line x1="95" y1="229.99999999999997" x2="495" y2="229.99999999999997" stroke="#e2e8f0"/>
+<text x="335.0" y="492" text-anchor="middle" font-size="12">0.6</text>
+<text x="83" y="233.99999999999997" text-anchor="end" font-size="12">0.6</text>
+<line x1="415.0" y1="70" x2="415.0" y2="470" stroke="#e2e8f0"/>
+<line x1="95" y1="150.0" x2="495" y2="150.0" stroke="#e2e8f0"/>
+<text x="415.0" y="492" text-anchor="middle" font-size="12">0.8</text>
+<text x="83" y="154.0" text-anchor="end" font-size="12">0.8</text>
+<line x1="495.0" y1="70" x2="495.0" y2="470" stroke="#e2e8f0"/>
+<line x1="95" y1="70.0" x2="495" y2="70.0" stroke="#e2e8f0"/>
+<text x="495.0" y="492" text-anchor="middle" font-size="12">1.0</text>
+<text x="83" y="74.0" text-anchor="end" font-size="12">1.0</text>
+<rect x="95" y="70" width="400" height="400" fill="none" stroke="#334155"/>
+<line x1="95" y1="470" x2="495" y2="70" stroke="#334155" stroke-dasharray="6 5"/>
+<polyline points="117.487,467.740 210.476,470.000 294.315,423.846 373.894,427.143 438.608,324.545" fill="none" stroke="#64748b" stroke-width="2.5"/>
+<circle cx="117.48749558422571" cy="467.7401129943503" r="4" fill="#64748b"><title>Bin observations: 177; Mean probability: 0.0562; Observed positive rate: 0.0056</title></circle>
+<circle cx="210.4763140124808" cy="470.0" r="4" fill="#64748b"><title>Bin observations: 21; Mean probability: 0.2887; Observed positive rate: 0.0000</title></circle>
+<circle cx="294.3153063636031" cy="423.8461538461538" r="4" fill="#64748b"><title>Bin observations: 26; Mean probability: 0.4983; Observed positive rate: 0.1154</title></circle>
+<circle cx="373.89361104940866" cy="427.14285714285717" r="4" fill="#64748b"><title>Bin observations: 28; Mean probability: 0.6972; Observed positive rate: 0.1071</title></circle>
+<circle cx="438.6076872730332" cy="324.5454545454545" r="4" fill="#64748b"><title>Bin observations: 11; Mean probability: 0.8590; Observed positive rate: 0.3636</title></circle>
+<polyline points="106.560,458.845 207.485,350.000 281.764,270.000" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+<circle cx="106.56023938163156" cy="458.8446215139442" r="4" fill="#2563eb"><title>Bin observations: 251; Mean probability: 0.0289; Observed positive rate: 0.0279</title></circle>
+<circle cx="207.48512277522215" cy="350.0" r="4" fill="#2563eb"><title>Bin observations: 10; Mean probability: 0.2812; Observed positive rate: 0.3000</title></circle>
+<circle cx="281.76434370981156" cy="270.0" r="4" fill="#2563eb"><title>Bin observations: 2; Mean probability: 0.4669; Observed positive rate: 0.5000</title></circle>
+<polyline points="106.343,458.800 205.603,346.923" fill="none" stroke="#0d9488" stroke-width="2.5"/>
+<circle cx="106.34259028530711" cy="458.8" r="4" fill="#0d9488"><title>Bin observations: 250; Mean probability: 0.0284; Observed positive rate: 0.0280</title></circle>
+<circle cx="205.6034535154492" cy="346.9230769230769" r="4" fill="#0d9488"><title>Bin observations: 13; Mean probability: 0.2765; Observed positive rate: 0.3077</title></circle>
+<text x="295.0" y="520" text-anchor="middle" font-size="14">Mean predicted probability</text>
+<text x="30" y="270.0" transform="rotate(-90 30 270.0)" text-anchor="middle" font-size="14">Observed positive rate</text>
+<line x1="515" y1="105" x2="540" y2="105" stroke="#64748b" stroke-width="3"/>
+<text x="550" y="109" font-size="12">Uncalibrated</text>
+<line x1="515" y1="133" x2="540" y2="133" stroke="#2563eb" stroke-width="3"/>
+<text x="550" y="137" font-size="12">Calibrated (in-sample)</text>
+<line x1="515" y1="161" x2="540" y2="161" stroke="#0d9488" stroke-width="3"/>
+<text x="550" y="165" font-size="12">Calibrated (out-of-fold)</text>
+<line x1="515" y1="189" x2="540" y2="189" stroke="#334155" stroke-dasharray="6 5"/>
+<text x="550" y="193" font-size="12">Perfect calibration</text>
+<text x="95" y="555" font-size="12" fill="#64748b">5 equal-width probability bins; empty bins omitted.</text>
+<text x="95" y="577" font-size="12" fill="#64748b">Reference report-derived targets, not independent clinical ground truth.</text>
+</g>
+</svg>

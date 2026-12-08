@@ -1,0 +1,88 @@
+{
+    "calibration_method": "l2_regularized_platt_scaling",
+    "calibration_split": "prob_cal",
+    "candidate_findings": [
+        "cardiomegaly",
+        "pleural_effusion"
+    ],
+    "primary_findings": [
+        "cardiomegaly"
+    ],
+    "exploratory_findings": [
+        "pleural_effusion"
+    ],
+    "probability_formula": "expit(coefficient * raw_logit + intercept)",
+    "estimator": {
+        "name": "LogisticRegression",
+        "penalty": "l2",
+        "C": 1.0,
+        "solver": "lbfgs",
+        "fit_intercept": true,
+        "class_weight": null,
+        "max_iter": 1000,
+        "tol": 1e-10
+    },
+    "target_mapping": {
+        "positive": 1,
+        "negative": 0
+    },
+    "excluded_reference_states": [
+        "not_mentioned",
+        "uncertain"
+    ],
+    "calibrators": {
+        "cardiomegaly": {
+            "finding": "cardiomegaly",
+            "logit_column": "logit_cardiomegaly",
+            "calibration_usage": "primary",
+            "coefficient": 0.4747596895667815,
+            "intercept": -1.0779514348905597,
+            "positive_class": 1,
+            "fitting_records": 287,
+            "positive_records": 40,
+            "negative_records": 247,
+            "positive_prevalence": 0.13937282229965156,
+            "iterations": 12,
+            "converged": true,
+            "ranking_preserved": true,
+            "portable_probability_formula_verified": true
+        },
+        "pleural_effusion": {
+            "finding": "pleural_effusion",
+            "logit_column": "logit_effusion",
+            "calibration_usage": "exploratory",
+            "coefficient": 0.9959006267839223,
+            "intercept": -2.607201163085568,
+            "positive_class": 1,
+            "fitting_records": 263,
+            "positive_records": 11,
+            "negative_records": 252,
+            "positive_prevalence": 0.04182509505703422,
+            "iterations": 14,
+            "converged": true,
+            "ranking_preserved": true,
+            "portable_probability_formula_verified": true
+        }
+    },
+    "total_fitting_records": 550,
+    "unique_fitting_studies": 343,
+    "software": {
+        "numpy": "2.4.6",
+        "pandas": "3.1.1",
+        "scikit_learn": "1.9.1"
+    },
+    "input_sha256": {
+        "outputs/verifier/calibration/calibration_targets.csv": "0b6025cdfb79d1c86a34eda7f9d38aaa9c8332800682e4155aee045791f6ea5a",
+        "outputs/verifier/calibration/calibration_target_config.json": "ebebbbcf0d78b1c716905fc01743e0a59916f622253e8685ea130742d3a1657c"
+    },
+    "script_sha256": "230372c10666bc68002571399c18f6e019e94f77d9a68b84d684f02c9d3c1a32",
+    "independent_clinical_ground_truth": false,
+    "hyperparameter_tuning_performed": false,
+    "calibration_diagnostics_performed": false,
+    "probability_export_performed": false,
+    "disagreement_scoring_performed": false,
+    "probability_calibration_performed": true,
+    "final_evaluation_performed": false,
+    "test_accessed": false,
+    "validation_passed": true
+}

@@ -1,0 +1,9 @@
+finding,report_state,studies,proportion
+cardiomegaly,not_mentioned,28,0.07629427792915532
+cardiomegaly,positive,0,0.0
+cardiomegaly,negative,339,0.9237057220708447
+cardiomegaly,uncertain,0,0.0
+pleural_effusion,not_mentioned,294,0.8010899182561307
+pleural_effusion,positive,0,0.0
+pleural_effusion,negative,73,0.1989100817438692
+pleural_effusion,uncertain,0,0.0

@@ -1,0 +1,22 @@
+{
+    "random_seed": 5526,
+    "split_ratios": {
+        "train": 0.55,
+        "dev": 0.1,
+        "prob_cal": 0.1,
+        "risk_cal": 0.1,
+        "test": 0.15
+    },
+    "source_file": "clean_studies.csv",
+    "source_sha256": "04ae8ef2c80eaf56a8fea586f0e6f82c42b0455a7c54e2a4f2b35417cc044b51",
+    "total_studies": 3669,
+    "split_counts": {
+        "train": 2018,
+        "dev": 367,
+        "prob_cal": 367,
+        "risk_cal": 367,
+        "test": 550
+    },
+    "grouping": "study_id",
+    "patient_level_independence": "not_verified"
+}

@@ -1,0 +1,91 @@
+{
+    "calibration_method": "l2_regularized_platt_scaling",
+    "calibration_split": "prob_cal",
+    "exported_partitions": [
+        "train",
+        "dev",
+        "prob_cal",
+        "risk_cal"
+    ],
+    "partition_counts": {
+        "train": 2018,
+        "dev": 367,
+        "prob_cal": 367,
+        "risk_cal": 367
+    },
+    "primary_findings": [
+        "cardiomegaly"
+    ],
+    "exploratory_findings": [
+        "pleural_effusion"
+    ],
+    "finding_logit_mapping": {
+        "cardiomegaly": "logit_cardiomegaly",
+        "pleural_effusion": "logit_effusion"
+    },
+    "probability_formula": "expit(coefficient * raw_logit + intercept)",
+    "uncalibrated_probability_formula": "expit(raw_logit)",
+    "probability_source": "final_full_prob_cal_fitted_calibrators",
+    "prob_cal_probabilities_are_in_sample": true,
+    "out_of_fold_probabilities_used_for_export": false,
+    "all_reference_states_included_in_export": true,
+    "reference_labels_used_during_export": false,
+    "total_studies": 3119,
+    "total_calibrated_finding_probabilities": 6238,
+    "diagnostic_records_verified": 550,
+    "output_columns": [
+        "study_id",
+        "image_id",
+        "split",
+        "logit_cardiomegaly",
+        "uncalibrated_prob_cardiomegaly",
+        "calibrated_prob_cardiomegaly",
+        "logit_effusion",
+        "uncalibrated_prob_pleural_effusion",
+        "calibrated_prob_pleural_effusion"
+    ],
+    "calibrator_parameters_sha256": "81b1a092c5608449a7bc65b5c9d005df70ca30b68a8448dc0e72208ec77d5601",
+    "frozen_split_assignments_sha256": "c586bfa9493dbca7a366bce17ad903ccbca99c0708878ad240ce41948eee14a9",
+    "input_sha256": {
+        "data/splits/split_assignments.csv": "c586bfa9493dbca7a366bce17ad903ccbca99c0708878ad240ce41948eee14a9",
+        "outputs/verifier/calibration/calibration_target_config.json": "ebebbbcf0d78b1c716905fc01743e0a59916f622253e8685ea130742d3a1657c",
+        "outputs/verifier/calibration/calibrator_parameters.json": "81b1a092c5608449a7bc65b5c9d005df70ca30b68a8448dc0e72208ec77d5601",
+        "outputs/verifier/calibration/diagnostics/calibration_diagnostics_config.json": "a4b95bc4e5a5ad2836d317658a295c4b8d3c6ba2b37b5b5b121b0ae7e6182fd2",
+        "outputs/verifier/calibration/diagnostics/calibration_predictions.csv": "e59abed1732d1cb12a713a1696c8cb6f4bfde364f5d841205b39bfe37beccb4b",
+        "src/40.fit_probability_calibrators.py": "230372c10666bc68002571399c18f6e019e94f77d9a68b84d684f02c9d3c1a32",
+        "src/41.evaluate_probability_calibration.py": "ecdd04b6baef1d8d0c8b9fbc6e68491b3f7a2408c1b53cf337990b8f3871b167",
+        "data/splits/train.csv": "b455e08da0cb26c77c8ceab729d1ca3257f486a7ed50644861a7771e83693d0a",
+        "outputs/verifier/raw_logits/train.csv": "627cd20b7f36caa22b21e778d68a091e835db2e4407b3d31d25a8e198a8e2391",
+        "data/splits/dev.csv": "1c2bb171fcbea352fbd212403ccf981d7a475b8a7324546cbf7df208e437e570",
+        "outputs/verifier/raw_logits/dev.csv": "816b3cbabebd14ca9324a69c3c85bb18c7b63335877e476813a80b6bd930779e",
+        "data/splits/prob_cal.csv": "1082e16d9daca0e29002d4ae89e98bdd01674e2e023d9e7a0a7ac0a52d9c016c",
+        "outputs/verifier/raw_logits/prob_cal.csv": "cf6f90c37e75aa2a54bec995bc0797afdfa78969a93221d48007d0168d701758",
+        "data/splits/risk_cal.csv": "c5c7e2bc7e23f7e9006c1653e3933940a23d6565e5357b9099eca464e8b24527",
+        "outputs/verifier/raw_logits/risk_cal.csv": "d594c63d998402de775104317251d872c8ec7ac1c19a51d5dd3837f74729272a"
+    },
+    "output_sha256": {
+        "train.csv": "3920d2c0474363fccf938ec37701189a003d3acf1f787d9ecf03557d3ada9a31",
+        "dev.csv": "2aba3cf9a0014809a1b2066447c81d63db3ca2f5e0f6ef3f507c355123adb4f9",
+        "prob_cal.csv": "889d5dbc0860e238f171ff26ddfcf388cdfded7815293c0ef8ba0fc010353ec6",
+        "risk_cal.csv": "8519bc62cb92a49ef593c9b4155625bc41b07e65428827b9f6ac4e569666557c",
+        "calibrated_probability_summary.csv": "92300ada44d05083a956390e2a542beb3330e75ba6dbf00ab873446491eec931"
+    },
+    "script_sha256": "b99bd5dd5e6c337584a2274ca16cddf82b48c50a80e7c03215121873784f8880",
+    "software": {
+        "numpy": "2.4.6",
+        "pandas": "3.1.1",
+        "scipy": "1.17.1"
+    },
+    "independent_clinical_ground_truth": false,
+    "missing_probability_scores": 0,
+    "duplicate_studies": 0,
+    "duplicate_images": 0,
+    "final_calibrators_modified": false,
+    "calibrators_refitted": false,
+    "additional_model_inference_performed": false,
+    "probability_export_performed": true,
+    "disagreement_scoring_performed": false,
+    "final_evaluation_performed": false,
+    "test_accessed": false,
+    "validation_passed": true
+}

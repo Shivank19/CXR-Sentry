@@ -1,0 +1,77 @@
+{
+    "calibration_split": "prob_cal",
+    "total_studies": 367,
+    "candidate_findings": [
+        "cardiomegaly",
+        "pleural_effusion"
+    ],
+    "primary_findings": [
+        "cardiomegaly"
+    ],
+    "exploratory_findings": [
+        "pleural_effusion"
+    ],
+    "excluded_findings": [],
+    "minimum_primary_class_support": 30,
+    "support_rule_established_after_count_inspection": true,
+    "target_mapping": {
+        "positive": 1,
+        "negative": 0
+    },
+    "excluded_reference_states": [
+        "not_mentioned",
+        "uncertain"
+    ],
+    "finding_logit_mapping": {
+        "cardiomegaly": "logit_cardiomegaly",
+        "pleural_effusion": "logit_effusion"
+    },
+    "finding_support": [
+        {
+            "finding": "cardiomegaly",
+            "logit_column": "logit_cardiomegaly",
+            "positive": 40,
+            "negative": 247,
+            "uncertain": 10,
+            "not_mentioned": 70,
+            "eligible_records": 287,
+            "excluded_records": 80,
+            "positive_prevalence": 0.13937282229965156,
+            "calibration_usage": "primary"
+        },
+        {
+            "finding": "pleural_effusion",
+            "logit_column": "logit_effusion",
+            "positive": 11,
+            "negative": 252,
+            "uncertain": 2,
+            "not_mentioned": 102,
+            "eligible_records": 263,
+            "excluded_records": 104,
+            "positive_prevalence": 0.04182509505703422,
+            "calibration_usage": "exploratory"
+        }
+    ],
+    "total_calibration_records": 550,
+    "primary_calibration_records": 287,
+    "exploratory_calibration_records": 263,
+    "unique_eligible_studies": 343,
+    "reference_label_source": "CheXbert reference report labels",
+    "independent_clinical_ground_truth": false,
+    "input_sha256": {
+        "data/splits/prob_cal.csv": "1082e16d9daca0e29002d4ae89e98bdd01674e2e023d9e7a0a7ac0a52d9c016c",
+        "outputs/chexbert/reference/prob_cal.csv": "dc1d1a0d286e7bc1b62ad460f3b29ab862d9cebe231221319c7c4a4986a23fbc",
+        "outputs/verifier/raw_logits/prob_cal.csv": "cf6f90c37e75aa2a54bec995bc0797afdfa78969a93221d48007d0168d701758",
+        "outputs/chexbert/validation/finding_selection.json": "f34da8c49a609db8c1290ef30d9e4d6f5c929c0b0d4c87f40f8b0c189433f2b6"
+    },
+    "output_sha256": {
+        "calibration_targets.csv": "0b6025cdfb79d1c86a34eda7f9d38aaa9c8332800682e4155aee045791f6ea5a"
+    },
+    "reference_labels_modified": false,
+    "finding_selection_modified": false,
+    "raw_logits_modified": false,
+    "probability_calibration_performed": false,
+    "final_evaluation_performed": false,
+    "test_accessed": false,
+    "validation_passed": true
+}

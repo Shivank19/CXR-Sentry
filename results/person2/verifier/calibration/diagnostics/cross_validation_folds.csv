@@ -1,0 +1,11 @@
+finding,calibration_usage,fold,fit_records,fit_positive,fit_negative,validation_records,validation_positive,validation_negative,coefficient,intercept,iterations,ranking_preserved
+cardiomegaly,primary,1,229,32,197,58,8,50,0.4747786532936394,-1.0508740899338438,11,True
+cardiomegaly,primary,2,229,32,197,58,8,50,0.5369257023063078,-0.9818376714702542,11,True
+cardiomegaly,primary,3,230,32,198,57,8,49,0.4095413840324685,-1.160638630717347,11,True
+cardiomegaly,primary,4,230,32,198,57,8,49,0.47225817319571634,-1.1237125052301389,12,True
+cardiomegaly,primary,5,230,32,198,57,8,49,0.4826148902118199,-1.071414870868065,12,True
+pleural_effusion,exploratory,1,210,9,201,53,2,51,0.904645734062783,-2.552242756058994,13,True
+pleural_effusion,exploratory,2,210,9,201,53,2,51,1.0297957207786788,-2.64324638162696,13,True
+pleural_effusion,exploratory,3,210,8,202,53,3,50,0.8258019074780427,-2.5448613795174895,13,True
+pleural_effusion,exploratory,4,211,9,202,52,2,50,1.1685191839615543,-2.7580480259079887,14,True
+pleural_effusion,exploratory,5,211,9,202,52,2,50,0.9965455946375162,-2.5843073328699604,13,True
