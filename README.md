@@ -1,129 +1,350 @@
 # CXR-Sentry
 
-**Status: Generator pipeline research prototype.**
+### Risk-aware chest X-ray report generation and review prioritization
 
-CXR-Sentry generates draft chest X-ray reports and studies how to prioritize them for review. The retrospective study combines uncertainty across sampled drafts with disagreement from a separate image verifier to identify reports that may contain unsupported findings or omissions.
+![Python](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)
+![PyTorch](https://img.shields.io/badge/PyTorch-Deep%20Learning-EE4C2C?logo=pytorch&logoColor=white)
+![Dataset](https://img.shields.io/badge/Dataset-IU%20%2F%20Open--i-176B87)
+![Status](https://img.shields.io/badge/Status-Retrospective%20Research-467A5D)
+
+CXR-Sentry investigates whether **semantic uncertainty and independently calibrated image–report disagreement** can identify automatically generated radiology reports that merit additional review. The framework combines a vision-conditioned language model, an image-based verifier, stochastic report sampling, and statistical risk calibration.
+
+Developed as a collaborative Machine Learning for Healthcare research project, the system prioritizes review rather than replacing routine radiologist assessment. It is a research prototype, not a clinically validated diagnostic system.
+
+[Overview](#research-overview) · [Architecture](#system-architecture) · [Dataset](#dataset) · [Results](#experimental-results) · [Repository](#repository-structure) · [Setup](#installation) · [Reproduction](#reproducing-the-experiment)
+
+## Research overview
+
+**Research question:** Does combining semantic uncertainty with image-based verification improve the detection of unsupported findings and omissions compared with either signal alone?
+
+| Cohort | Test studies | Primary review budget | Error capture (combined) |
+| :---: | :---: | :---: | :---: |
+| **3,669** studies | **550** | **20%** | **51.02%** |
+
+At the primary review budget, the combined score captured 50 of 98 reference-defined error-positive test reports while flagging 110 of 550 reports. Image disagreement alone captured the same number. The combined approach improved on semantic entropy and random selection, but the experiment did **not** establish superiority over image disagreement alone.
+
+## System architecture
 
 ```mermaid
-flowchart LR
-    X["Chest X-ray"] --> D["Frozen DenseNet-121"]
-    D --> V["16 visual tokens"]
-    V --> T["FLAN-T5 Small + LoRA"]
-    P["Fixed task prompt"] --> T
-    T --> R["Greedy or sampled drafts"]
+flowchart TD
+    A[IU / Open-i chest X-rays and reports] --> B[Dataset preparation and fixed study splits]
+    B --> C[Frozen NIH DenseNet-121]
+    C --> D[16 trainable visual tokens]
+    D --> E[FLAN-T5 Small + LoRA]
+    E --> G[Greedy report and token NLL]
+    E --> H[Five sampled reports]
+    B --> I[Independent CheXpert DenseNet-121]
+    I --> J[Platt probability calibration]
+    G --> K[CheXbert finding states]
+    H --> L[Bidirectional NLI semantic clustering]
+    H --> M[CheXbert finding-state entropy]
+    L --> S[Semantic entropy S]
+    K --> N[Image-report disagreement D]
+    J --> N
+    S --> Q[Development-percentile combined score Q]
+    N --> Q
+    G --> R[Baseline comparison]
+    M --> R
+    Q --> R
+    B --> T[Reference report labels]
+    T --> U[Reference-defined error outcomes]
+    K --> U
+    U --> R
+    R --> W[Review-budget metrics and paired bootstrap]
+    Q --> Y[Risk-calibration thresholds]
+    U --> Y
+    Y --> Z[Test risk and coverage]
 ```
 
-[Install](#install) · [Quick start](#quick-start) · [Research workflow](#research-workflow) · [Repository layout](#repository-layout) · [Contributing](#contributing) · [License and support](#license-and-support)
+### Research contributions
 
-## Install
+| Component | Responsibility | Implementation |
+| --- | --- | --- |
+| **P1 — Report generator** | Vision-conditioned report generation, training, inference and image-dependence analysis | [Generator guide](docs/generator.md) |
+| **P2 — Data and verification** | Cohort preparation, image classification, probability calibration and disagreement sensitivity | [Participant 2 report](docs/report_person2.md) · [P2 results](results/person2/README.md) |
+| **P3 — Uncertainty** | Stochastic sampling, CheXbert labeling, semantic clustering and finding-state entropy | [Sampling and uncertainty notebook](notebooks/person3_Final_Sampling_and_Uncertainty.ipynb) |
+| **P4 — Evaluation** | Error definitions, combined risk, budget comparisons, paired bootstrap and Learn-then-Test risk control | [Evaluation guide](docs/evaluation.md) · [Final results](docs/final_results.md) |
 
-Prerequisites are Git and Python 3.13. Clone the repository and enter it:
+## Dataset
+
+The experiment uses the **Indiana University chest X-ray collection (IU/Open-i)**. Each retained study is represented by one frontal image and its Findings and Impression report sections. Preparation includes XML parsing, report–image matching, image integrity checks, duplicate detection, official view resolution and cohort filtering.
+
+### Obtain the dataset
+
+Download the original archives from the National Library of Medicine rather than redistributing the images or reports in this repository:
+
+| Resource | Official source |
+| --- | --- |
+| Dataset information and access terms | [NLM Open-i FAQ](https://openi.nlm.nih.gov/faq) |
+| Chest X-ray PNG images | [NLMCXR_png.tgz](https://openi.nlm.nih.gov/imgs/collections/NLMCXR_png.tgz) |
+| XML radiology reports | [NLMCXR_reports.tgz](https://openi.nlm.nih.gov/imgs/collections/NLMCXR_reports.tgz) |
+| Dataset publication | [Demner-Fushman et al., JAMIA](https://doi.org/10.1093/jamia/ocv080) |
+
+Follow the dataset provider's use and redistribution conditions. Raw data, report-containing manifests and pretrained checkpoints must be obtained separately; do not commit them to Git.
+
+### Study-level partitions
+
+| Partition | Studies | Purpose |
+| --- | ---: | --- |
+| `train` | 2,018 | Generator training |
+| `dev` | 367 | Model development and sampling sensitivity; percentile reference |
+| `prob_cal` | 367 | Image probability calibration |
+| `risk_cal` | 367 | Statistical risk threshold selection |
+| `test` | 550 | Final reported evaluation |
+| **Total** | **3,669** | |
+
+<p align="center"><img src="docs/figures/03_partition_sizes.png" alt="Dataset partition sizes" width="700"></p>
+
+The split assignment uses seed **5526**. Study-level separation does not establish patient-level independence, since reliable patient identifiers were unavailable. Reproduction requires the original split assignments, not a fresh random split.
+
+## Methodology
+
+### Report generation
+
+A frozen NIH-trained DenseNet-121 (`densenet121-res224-nih`) extracts spatial features from a frontal radiograph. A trainable visual tokenizer converts those features into 16 tokens, which condition FLAN-T5 Small alongside a fixed report-generation prompt. LoRA adapts the attention query and value projections. The generator exports greedy reports and mean token negative log-likelihood (NLL).
+
+### Semantic and finding-state uncertainty
+
+Five stochastic reports are generated per study using the development-selected sampling configuration (temperature 0.7, top-p 0.9). A DeBERTa NLI model groups reports by mutual entailment using complete-link clustering. Semantic entropy is normalized by the logarithm of the number of samples:
+
+$$S=-\frac{\sum_c p_c\log p_c}{\log K},\qquad p_c=\frac{n_c}{K},\quad K=5.$$
+
+CheXbert also maps reports into positive, negative, uncertain or unmentioned finding states. Finding-state entropy (F) averages normalized state entropies over the selected findings.
+
+### Image verification and probability calibration
+
+An independent CheXpert-trained DenseNet-121 supplies image logits. L2-regularized Platt scaling is fitted on explicitly positive or negative reference labels from `prob_cal`:
+
+$$p_j=\sigma(a_j z_j+b_j).$$
+
+Cardiomegaly is the primary calibrated finding (40 positive, 247 negative examples). Pleural effusion is exploratory (11 positive, 252 negative examples). Uncertain and unmentioned reference states are not treated as negative calibration labels.
+
+For a generated finding state, disagreement is:
+
+| Generated state | Disagreement |
+| --- | --- |
+| Positive | $1-p_j$ |
+| Negative or unmentioned | $p_j$ |
+| Uncertain | Excluded |
+
+The maximum eligible finding disagreement defines the study score D. The headline experiment uses cardiomegaly alone; the two-finding verifier is a sensitivity analysis.
+
+### Combined risk and evaluation
+
+Development-only empirical midrank percentile normalization puts S and D on a common scale:
+
+$$P_{dev}(x)=\frac{N_{<x}+0.5N_{=x}}{N_{dev}},\qquad Q=\frac{P_{dev}(S)+P_{dev}(D)}{2}.$$
+
+The evaluation defines a report-level error when at least one selected finding (atelectasis, cardiomegaly, consolidation, edema or pleural effusion) is unsupported or omitted relative to the reference report. Comparisons involving uncertain states are excluded from the primary definition. These CheXbert-based outcomes are **proxies**, not clinician-confirmed errors.
+
+Methods are evaluated at 10%, 20% and 30% additional-review budgets, with 20% primary. Metrics include error capture, warning precision, residual risk and average precision. Paired study-level bootstrap intervals use 1,000 repetitions. A fixed-sequence exact binomial test on `risk_cal` evaluates candidate risk-control thresholds derived from development score quantiles.
+
+## Experimental results
+
+### Generator and image dependence
+
+The archived 100-epoch generator experiment reports development loss decreasing from **2.3626** to **1.3144**. Reference-token NLL is lower with matched images (1.3144) than shuffled images (1.3373) or constant inputs (1.3586). This supports image dependence but does not establish clinical correctness.
+
+<p align="center"><img src="docs/figures/01_baseline_loss.png" alt="Generator training and development loss curves" width="48%"> <img src="docs/figures/02_image_dependence.png" alt="Matched, shuffled and constant image comparison" width="48%"></p>
+
+### Probability calibration
+
+Five-fold out-of-fold diagnostics from the probability-calibration partition show improved probability quality for both candidate findings. Lower values are better.
+
+| Finding | Brier score (raw → calibrated) | Log loss (raw → calibrated) | ECE (raw → calibrated) |
+| --- | ---: | ---: | ---: |
+| **Cardiomegaly** | 0.1309 → 0.1058 | 0.4175 → 0.3526 | 0.1084 → 0.0054 |
+| Pleural effusion (exploratory) | 0.1048 → 0.0339 | 0.3139 → 0.1241 | 0.1785 → 0.0019 |
+
+<p align="center"><img src="docs/figures/18_reliability_cardiomegaly.png" alt="Cardiomegaly reliability diagram" width="48%"> <img src="docs/figures/18_reliability_pleural_effusion.png" alt="Pleural effusion reliability diagram" width="48%"></p>
+
+Calibration improves probability estimates but does not necessarily improve ranking: primary raw and calibrated development disagreement selected the same 74 studies at the 20% budget.
+
+### Test review prioritization
+
+Reported test results at a 20% budget (110 reports flagged; 98 error-positive studies). The random baseline is averaged across random selections.
+
+| Method | Error capture ↑ | Warning precision ↑ | Residual risk ↓ | AP ↑ |
+| --- | ---: | ---: | ---: | ---: |
+| Random | 19.71% | 17.56% | 17.88% | 0.1782 |
+| Token NLL | 48.98% | 43.64% | 11.36% | 0.4833 |
+| Semantic entropy S | 34.69% | 30.91% | 14.55% | 0.3117 |
+| Finding entropy F | 26.53% | 23.64% | 16.36% | 0.2308 |
+| Image disagreement D | 51.02% | 45.45% | 10.91% | 0.4951 |
+| **Combined Q (S + D)** | **51.02%** | **45.45%** | **10.91%** | **0.4909** |
+| Combined S, D, F | 52.04% | 46.36% | 10.68% | 0.4605 |
+| Combined NLL, S, F, D | 50.00% | 44.55% | 11.14% | 0.5022 |
+
+The paired 95% confidence interval for the difference in error capture between Q and D is approximately −9 to +9 percentage points. The primary hypothesis of improvement over either individual signal is therefore not supported by this experiment. Nearly all reference-defined errors were omissions; the normal-report repetition and limited verifier coverage constrain the benefits of uncertainty estimation.
+
+Source: [test budget metrics](results/person4/budget_comparison_E_test.csv) and [final results](docs/final_results.md).
+
+### Statistical risk control
+
+Learn-then-Test calibration reports the following results for Q. Coverage is the proportion of test reports not selected for additional review; routine review remains necessary.
+
+| Target residual error | Test coverage | Observed test residual error |
+| ---: | ---: | ---: |
+| ≤ 10% | 14.0% | 1.3% |
+| ≤ 12% | 77.3% | 10.4% |
+| ≤ 15% | 81.1% | 11.2% |
+
+All three observed test rates are below their respective targets. The risk-control claim concerns the reference-defined outcome, assumes exchangeability, and does not establish clinical safety or a simultaneous guarantee across all three targets.
+
+## Repository structure
+
+The layout below includes the planned Participant 2 additions from the accompanying MLH archive. The P2 links become active after those files are copied into place.
 
 ```text
-git clone https://github.com/Shivank19/CXR-Sentry.git
-cd CXR-Sentry
+CXR-Sentry/
+├── docs/
+│   ├── figures/                          # Experimental figures
+│   ├── generator.md                      # Generator documentation
+│   ├── report_person2.md                 # Dataset and verifier methodology
+│   ├── evaluation.md                     # Evaluation protocol
+│   ├── final_results.md                   # Reported group results
+│   └── report_person4.md                  # Evaluation report
+├── notebooks/
+│   ├── person3_Final_Sampling_and_Uncertainty.ipynb
+│   └── person4_evaluation.ipynb
+├── results/
+│   ├── person2/                          # Aggregate verifier results and provenance
+│   └── person4/                          # Evaluation results
+├── src/
+│   ├── 1.*.py ... 18.*.py                # Data preparation and classifier scripts
+│   ├── 40.*.py ... 45.*.py               # Calibration and disagreement scripts
+│   ├── dataset.py                         # P2 dataset utilities
+│   ├── preprocessing.py                   # P2 image preprocessing
+│   └── cxr_sentry/
+│       ├── generator/                     # Training, generation and export
+│       └── evaluation/                    # Scoring, budgets and risk control
+├── tests/
+│   ├── check_flan_t5_forward.py
+│   └── check_evaluation_synthetic.py
+├── requirements.txt
+├── .gitignore
+└── README.md
 ```
 
-Create and activate a virtual environment:
+<details>
+<summary><strong>Source-code guide</strong></summary>
+
+| Source | Purpose |
+| --- | --- |
+| `src/1.*.py`–`src/12.*.py` | Data inventory, XML parsing, image audits, view resolution, cohort construction and splits |
+| `src/13.*.py`–`src/18.*.py` | Preprocessing checks, data loading, CheXpert logits and calibration targets |
+| `src/40.fit_probability_calibrators.py` | Fit frozen Platt calibrators |
+| `src/41.evaluate_probability_calibration.py` | Out-of-fold calibration diagnostics |
+| `src/42.export_calibrated_probabilities.py` | Export calibrated image probabilities |
+| `src/43.compute_image_report_disagreement.py` | Calculate image–report disagreement |
+| `src/44.analyze_disagreement_sensitivity.py` | Evaluate alternative disagreement definitions |
+| `src/45.freeze_verifier_methodology.py` | Record verifier choices and artifact fingerprints |
+| `src/cxr_sentry/generator/prepare_manifest.py` | Convert prepared data to the generator manifest contract |
+| `src/cxr_sentry/generator/dataset.py`, `visual_tokenizer.py`, `model.py` | Dataset, visual tokens and generator model |
+| `src/cxr_sentry/generator/train.py`, `generate.py`, `export.py` | Training, inference and draft/NLL export |
+| `src/cxr_sentry/generator/evaluate_image_dependence.py`, plotting modules | Image-dependence experiment and visualizations |
+| `src/cxr_sentry/evaluation/errors.py`, `scoring.py`, `budget.py` | Error labels, score normalization and review metrics |
+| `src/cxr_sentry/evaluation/run_eval.py` | Main evaluation entry point |
+| `src/cxr_sentry/evaluation/risk_control.py` | Fixed-sequence risk calibration |
+| `src/cxr_sentry/evaluation/test_disagreement.py`, `freeze.py` | Test verifier application and methodology freeze |
+
+</details>
+
+## Installation
+
+The shared generator workflow documents Python 3.13 and CPU/CUDA examples. Participant 2's original verifier environment is accelerator-specific; consult its report before running those scripts. A single fresh environment covering all participant modules has not yet been independently verified.
 
 ```cmd
+git clone https://github.com/Shivank19/CXR-Sentry.git
+cd CXR-Sentry
 py -3.13 -m venv .venv
 .venv\Scripts\activate.bat
 set "PYTHONPATH=%CD%\src"
 ```
 
-Install a matching `torch` and `torchvision` pair for your OS and accelerator. Then install the remaining dependencies. [PyTorch installation selector](https://pytorch.org/get-started/locally/)
+Install a compatible `torch` and `torchvision` pair using the [official PyTorch installation selector](https://pytorch.org/get-started/locally/). Then install the shared dependencies:
 
-```text
+```cmd
 python -m pip install -r requirements.txt
 python -m pip check
 ```
 
-## Quick start
+For the generator, prepare a local manifest with one row per study containing `study_id`, `image_path`, `split` and `reference_text`. Image paths are relative to the supplied image root. See [generator data contract](docs/generator.md#dataset-and-run-paths).
 
-Run these commands from the repository root after completing [installation](#install). This workflow starts with a prepared IU/Open-I manifest and its selected frontal PNGs.
+## Reproducing the experiment
 
-### 1. Make the prepared data available
+The published result files are reporting artifacts, not a complete runnable checkpoint and handoff bundle. Retrieve the original model checkpoints, fixed data partitions, participant label files, sampling settings and verifier artifacts through the approved project data-sharing process.
 
-The commands below use this layout. Substitute your actual paths if the data is stored elsewhere.
+### 1. Prepare the data and verifier inputs (P2)
 
-```text
-data/iu/
-├── manifest.csv
-└── images/
-```
+Follow the [Participant 2 report](docs/report_person2.md) for numbered script order, original local directory requirements and the two-phase verifier workflow. Scripts 1–18 prepare data, image predictions and calibration labels; scripts 40–45 require the other participants' generated/reference label handoffs. Retain the original `data/` and `outputs/` locations when executing them; `results/person2/` contains publication copies only.
 
-The manifest has one row per study and columns `study_id`, `image_path`, `split`, and `reference_text`. Image paths are relative to `images/`. Use the supplied split assignments. Training requires `train` and `dev`, and the evaluation commands below use `test`. See the [manifest contract](docs/generator.md#dataset-and-run-paths) for report formatting and additional split names.
+### 2. Train and export reports (P1)
 
-### 2. Train on the full training split
+Example smoke-run settings, not the archived 100-epoch experiment:
 
-Pass the **full manifest** to `cxr_sentry.generator.train`, the training entry point. Each epoch processes every `train` row and validates on every `dev` row. Use a new run directory for each run. The settings below are an example configuration. With a CUDA-enabled PyTorch installation, use `--device cuda` where these examples use `--device cpu`.
-
-```text
+```cmd
 python -m cxr_sentry.generator.train --manifest data/iu/manifest.csv --image-root data/iu/images --run-dir runs/baseline-01 --device cpu --epochs 3 --batch-size 2 --learning-rate 0.0001 --seed 42
 python -m cxr_sentry.generator.plot_metrics --run-dir runs/baseline-01
+python -m cxr_sentry.generator.export --checkpoint runs/baseline-01/best_checkpoint --checkpoint-id baseline-01 --manifest data/iu/manifest.csv --image-root data/iu/images --split dev --output runs/baseline-01/greedy_dev.csv --device cpu --max-new-tokens 128
 ```
 
-Training writes `metrics.csv` and saves the lowest-dev-loss model to `best_checkpoint/`. Plotting writes `loss_curves.png` and `loss_curves.svg` in the same run directory.
+For an image-dependence check and full generation settings, consult [generator.md](docs/generator.md).
 
-### 3. Export drafts for every study in a split
+### 3. Extract labels and uncertainty (P3)
 
-The export command uses the full manifest and writes one greedy draft for **every** `test` row, along with mean token negative log-likelihood and the scored token count. Repeat with a different `--split` and output filename for any other split required by the study.
+Run [the sampling and uncertainty notebook](notebooks/person3_Final_Sampling_and_Uncertainty.ipynb) with the original checkpoint and manifest. It exports CheXbert labels, entropy scores and frozen sampling settings. Provide reference labels to the verifier for probability calibration and greedy labels for disagreement scoring.
 
-```text
-python -m cxr_sentry.generator.export --checkpoint runs/baseline-01/best_checkpoint --checkpoint-id baseline-01 --manifest data/iu/manifest.csv --image-root data/iu/images --split test --output runs/baseline-01/greedy_test.csv --device cpu --max-new-tokens 128
+### 4. Complete verifier calibration and disagreement (P2)
+
+Run scripts 40–45 in sequence after the required label files are available. Preserve the fitted parameters and split-specific disagreement files for P4; do not refit using test outcomes.
+
+### 5. Evaluate and control risk (P4)
+
+The following examples assume the original local handoff directories have been restored. Use development and risk-calibration inputs for verification before any new test evaluation.
+
+```cmd
+python -m cxr_sentry.evaluation.run_eval --handoff handoff_person4 --disagreement-dir outputs/verifier/disagreement --out runs/evaluation/dev --split dev
+python tests/check_evaluation_synthetic.py
 ```
 
-### 4. Evaluate image dependence
+See [evaluation.md](docs/evaluation.md) for the exact test-disagreement, freeze and risk-control commands. The existing results are already reported; rerunning them is a reproduction, not a new untouched test experiment.
 
-With at least two test studies, compare the correct image, an image from another study, and a constant image. The commands produce a per-study CSV, a condition summary, and PNG/SVG figures.
+## Reproducibility and limitations
 
-```text
-python -m cxr_sentry.generator.evaluate_image_dependence --checkpoint runs/baseline-01/best_checkpoint --manifest data/iu/manifest.csv --image-root data/iu/images --split test --output runs/baseline-01/image_dependence_test.csv --device cpu --max-new-tokens 128 --seed 42
-python -m cxr_sentry.generator.plot_image_dependence --input runs/baseline-01/image_dependence_test.csv
-```
+- Preserve the original study assignments, checkpoint identity, preprocessing settings, calibration coefficients, sampling configuration, Git commit and artifact checksums.
+- Six original P2 verifier artifacts match the frozen P4 input checksums. Full reproduction still requires the missing original generator and CheXbert checkpoints and local handoff files.
+- A partial test run using NLL and entropy (without D) was examined before the P4 methodology freeze; the authors report that no setting changed afterward. The test set should not be described as entirely unseen before freezing.
+- Report-derived labels are imperfect error proxies. No independent clinician or image-based ground truth establishes clinical validity.
+- One dataset, limited pathology coverage, a repetitive generator and unavailable patient identifiers limit generalizability.
+- The primary verifier uses cardiomegaly only; broader pathology verification and independent external evaluation remain future research.
 
-To inspect a checkpoint on one image, see [single-image generation](docs/generator.md#generate-and-export). The `--samples` option controls how many drafts are drawn from that image. Corpus-wide sampled generation can reuse the same generation API from a manifest loop.
+## Project status and future work
 
-## Research workflow
+| Research milestone | Status |
+| --- | --- |
+| Data preparation and fixed splits | Completed |
+| Generator training and image-dependence experiment | Reported |
+| Probability calibration and disagreement sensitivity | Completed |
+| Sampling and uncertainty estimation | Completed |
+| Combined evaluation and statistical risk control | Reported |
+| Participant 2 repository integration | In progress |
+| Unified environment and end-to-end reproduction | Pending verification |
+| Broader verifier coverage, clinician review and external validation | Future work |
 
-The [generator guide](docs/generator.md) documents the input contract, checkpoint contents, export scoring rules, and [what to record to reproduce a run](docs/generator.md#reproducing-a-run).
+## References
 
-The study uses reference-report disagreements as error proxies and evaluates review budgets of 10%, 20%, and 30%, with 20% as the primary budget. Full-data training and benchmark figures are pending.
+- Demner-Fushman et al. *Preparing a collection of radiology examinations for distribution and retrieval*. [JAMIA, 2016](https://doi.org/10.1093/jamia/ocv080).
+- [TorchXRayVision](https://github.com/mlmed/torchxrayvision) — pretrained chest X-ray classifiers.
+- [FLAN-T5 Small](https://huggingface.co/google/flan-t5-small) — language model.
+- [CheXbert / RRG scorers](https://huggingface.co/StanfordAIMI/RRG_scorers) — report finding labels.
+- [DeBERTa NLI](https://huggingface.co/MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli) — semantic equivalence estimation.
+- Angelopoulos et al. [Learn then Test: Calibrating Predictive Algorithms to Achieve Risk Control](https://arxiv.org/abs/2110.01052).
 
-## Repository layout
+## Contributing and responsible use
 
-| File                                                                                    | Purpose                                                                                  |
-| --------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| [`dataset.py`](src/cxr_sentry/generator/dataset.py)                                     | Reads manifest splits, preprocesses PNGs, and batches tokenized report targets.          |
-| [`visual_tokenizer.py`](src/cxr_sentry/generator/visual_tokenizer.py)                   | Converts DenseNet feature maps into 16 visual tokens with learned positions.             |
-| [`model.py`](src/cxr_sentry/generator/model.py)                                         | Connects frozen DenseNet and the fixed prompt to the T5 report generator.                |
-| [`train.py`](src/cxr_sentry/generator/train.py)                                         | Trains on the train split, logs epoch metrics, and saves the lowest-dev-loss checkpoint. |
-| [`plot_metrics.py`](src/cxr_sentry/generator/plot_metrics.py)                           | Plots train and dev loss and marks the selected epoch.                                   |
-| [`generate.py`](src/cxr_sentry/generator/generate.py)                                   | Reloads a checkpoint and provides greedy and sampled generation.                         |
-| [`export.py`](src/cxr_sentry/generator/export.py)                                       | Exports one greedy draft per study in a split, with mean token NLL and token count.      |
-| [`evaluate_image_dependence.py`](src/cxr_sentry/generator/evaluate_image_dependence.py) | Compares reference loss and greedy drafts for matched, shuffled, and constant images.    |
-| [`plot_image_dependence.py`](src/cxr_sentry/generator/plot_image_dependence.py)         | Summarizes the image comparisons and saves the figures.                                  |
-| [`check_flan_t5_forward.py`](tests/check_flan_t5_forward.py)                            | Checks the generator’s forward pass on one image.                                        |
-| [`generator.md`](docs/generator.md)                                                     | Documents the manifest, checkpoint, export scoring, and reproducibility details.         |
+Use focused branches and pull requests. Include verification commands and document changes to methodology or input contracts. Do not silently replace results from the original experiment with results from a different cohort or generator checkpoint.
 
-## Contributing
+Keep datasets, checkpoints, local handoff files, credentials and intermediate outputs out of Git. Review existing study-level results and notebook outputs against source-data redistribution conditions before public release. No project license is specified in the supplied shared-repository snapshot; third-party code, weights and data remain subject to their respective terms.
 
-Use a branch for each change and open a focused pull request. Describe what changed and which commands you ran to verify it. Keep datasets, model weights, checkpoints, and run outputs out of Git.
-
-<!-- ## License and support
-
-A project license has yet to be specified. Report bugs and ask usage questions in [GitHub Issues](https://github.com/Shivank19/CXR-Sentry/issues). -->
-
-## Evaluation (Person 4)
-
-`src/cxr_sentry/evaluation/` compares review-prioritization signals (NLL, semantic entropy, finding entropy, image-report disagreement and their combinations) against CheXbert-defined report errors at 10/20/30% review budgets, with paired bootstrap intervals and a Learn-then-Test risk calibration.
-
-```text
-python -m cxr_sentry.evaluation.run_eval --handoff <handoff_person4> --disagreement-dir <verifier/disagreement> --out results/<split> --split <dev|risk_cal|test>
-python -m cxr_sentry.evaluation.risk_control --handoff <handoff_person4> --disagreement-dir <verifier/disagreement> --out results/risk_control --apply-split test
-python -m cxr_sentry.evaluation.test_disagreement --raw-logits <raw_logits/test.csv> --greedy-labels <labels_greedy.csv> --calibrators <calibrator_parameters.json> --split test --out <disagreement/test.csv>
-python -m cxr_sentry.evaluation.freeze --handoff <handoff_person4> --disagreement-dir <verifier/disagreement> --calibrators <calibrator_parameters.json> --out freeze.json
-```
-
-Methods and results: `docs/evaluation.md`, `docs/final_results.md`. Synthetic end-to-end check: `python tests/check_evaluation_synthetic.py` (set `PYTHONPATH=src`). Needs numpy, pandas, scikit-learn, scipy, matplotlib.
+For issues and contributions, use the [CXR-Sentry repository](https://github.com/Shivank19/CXR-Sentry).
