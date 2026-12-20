@@ -1,6 +1,6 @@
 # CXR-Sentry
 
-### Risk-aware chest X-ray report generation and review prioritization
+**Risk-aware chest X-ray report generation and review prioritization**
 
 ![Python](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)
 ![PyTorch](https://img.shields.io/badge/PyTorch-Deep%20Learning-EE4C2C?logo=pytorch&logoColor=white)
@@ -11,7 +11,7 @@ CXR-Sentry investigates whether **semantic uncertainty and independently calibra
 
 Developed as a collaborative Machine Learning for Healthcare research project, the system prioritizes review rather than replacing routine radiologist assessment. It is a research prototype, not a clinically validated diagnostic system.
 
-[Overview](#research-overview) · [Architecture](#system-architecture) · [Dataset](#dataset) · [Results](#experimental-results) · [Repository](#repository-structure) · [Setup](#installation) · [Reproduction](#reproducing-the-experiment)
+[Overview](#research-overview) · [Architecture](#system-architecture) · [Team](#team-members-and-research-contributions) · [Dataset](#dataset) · [Methodology](#methodology) · [Results](#experimental-results) · [Repository](#repository-structure) · [Setup](#installation) · [Reproduction](#reproducing-the-experiment) · [Limitations](#reproducibility-and-limitations) · [References](#references)
 
 ## Research overview
 
@@ -56,14 +56,14 @@ flowchart TD
     Y --> Z[Test risk and coverage]
 ```
 
-### Research contributions
+### Team members and research contributions
 
-| Component | Responsibility | Implementation |
+| Team member and component | Responsibility | Implementation |
 | --- | --- | --- |
-| **P1 — Report generator** | Vision-conditioned report generation, training, inference and image-dependence analysis | [Generator guide](docs/generator.md) |
-| **P2 — Data and verification** | Cohort preparation, image classification, probability calibration and disagreement sensitivity | [Participant 2 report](docs/report_person2.md) · [P2 results](results/person2/README.md) |
-| **P3 — Uncertainty** | Stochastic sampling, CheXbert labeling, semantic clustering and finding-state entropy | [Sampling and uncertainty notebook](notebooks/person3_Final_Sampling_and_Uncertainty.ipynb) |
-| **P4 — Evaluation** | Error definitions, combined risk, budget comparisons, paired bootstrap and Learn-then-Test risk control | [Evaluation guide](docs/evaluation.md) · [Final results](docs/final_results.md) |
+| **Shivank — Report generator** | Vision-conditioned report generation, training, inference and image-dependence analysis | [Generator guide](docs/generator.md) |
+| **Samarth — Data and verification** | Cohort preparation, image classification, probability calibration and disagreement sensitivity | [Samarth’s report](docs/report_person2.md) · [Samarth’s results](results/person2/README.md) |
+| **Vedangi — Uncertainty** | Stochastic sampling, CheXbert labeling, semantic clustering and finding-state entropy | [Sampling and uncertainty notebook](notebooks/person3_Final_Sampling_and_Uncertainty.ipynb) |
+| **Shivani — Evaluation** | Error definitions, combined risk, budget comparisons, paired bootstrap and Learn-then-Test risk control | [Evaluation guide](docs/evaluation.md) · [Final results](docs/final_results.md) |
 
 ## Dataset
 
@@ -92,8 +92,6 @@ Follow the dataset provider's use and redistribution conditions. Raw data, repor
 | `risk_cal` | 367 | Statistical risk threshold selection |
 | `test` | 550 | Final reported evaluation |
 | **Total** | **3,669** | |
-
-<p align="center"><img src="docs/figures/03_partition_sizes.png" alt="Dataset partition sizes" width="700"></p>
 
 The split assignment uses seed **5526**. Study-level separation does not establish patient-level independence, since reliable patient identifiers were unavailable. Reproduction requires the original split assignments, not a fresh random split.
 
@@ -145,8 +143,6 @@ Methods are evaluated at 10%, 20% and 30% additional-review budgets, with 20% pr
 
 The archived 100-epoch generator experiment reports development loss decreasing from **2.3626** to **1.3144**. Reference-token NLL is lower with matched images (1.3144) than shuffled images (1.3373) or constant inputs (1.3586). This supports image dependence but does not establish clinical correctness.
 
-<p align="center"><img src="docs/figures/01_baseline_loss.png" alt="Generator training and development loss curves" width="48%"> <img src="docs/figures/02_image_dependence.png" alt="Matched, shuffled and constant image comparison" width="48%"></p>
-
 ### Probability calibration
 
 Five-fold out-of-fold diagnostics from the probability-calibration partition show improved probability quality for both candidate findings. Lower values are better.
@@ -155,8 +151,6 @@ Five-fold out-of-fold diagnostics from the probability-calibration partition sho
 | --- | ---: | ---: | ---: |
 | **Cardiomegaly** | 0.1309 → 0.1058 | 0.4175 → 0.3526 | 0.1084 → 0.0054 |
 | Pleural effusion (exploratory) | 0.1048 → 0.0339 | 0.3139 → 0.1241 | 0.1785 → 0.0019 |
-
-<p align="center"><img src="docs/figures/18_reliability_cardiomegaly.png" alt="Cardiomegaly reliability diagram" width="48%"> <img src="docs/figures/18_reliability_pleural_effusion.png" alt="Pleural effusion reliability diagram" width="48%"></p>
 
 Calibration improves probability estimates but does not necessarily improve ranking: primary raw and calibrated development disagreement selected the same 74 studies at the 20% budget.
 
@@ -193,7 +187,7 @@ All three observed test rates are below their respective targets. The risk-contr
 
 ## Repository structure
 
-The layout below includes the planned Participant 2 additions from the accompanying MLH archive. The P2 links become active after those files are copied into place.
+The layout below includes the planned Samarth’s additions from the accompanying MLH archive. The links to Samarth’s documentation become active after those files are copied into place.
 
 ```text
 CXR-Sentry/
@@ -213,8 +207,8 @@ CXR-Sentry/
 ├── src/
 │   ├── 1.*.py ... 18.*.py                # Data preparation and classifier scripts
 │   ├── 40.*.py ... 45.*.py               # Calibration and disagreement scripts
-│   ├── dataset.py                         # P2 dataset utilities
-│   ├── preprocessing.py                   # P2 image preprocessing
+│   ├── dataset.py                         # Samarth dataset utilities
+│   ├── preprocessing.py                   # Samarth image preprocessing
 │   └── cxr_sentry/
 │       ├── generator/                     # Training, generation and export
 │       └── evaluation/                    # Scoring, budgets and risk control
@@ -252,7 +246,7 @@ CXR-Sentry/
 
 ## Installation
 
-The shared generator workflow documents Python 3.13 and CPU/CUDA examples. Participant 2's original verifier environment is accelerator-specific; consult its report before running those scripts. A single fresh environment covering all participant modules has not yet been independently verified.
+The shared generator workflow documents Python 3.13 and CPU/CUDA examples. Samarth's original verifier environment is accelerator-specific; consult its report before running those scripts. A single fresh environment covering all participant modules has not yet been independently verified.
 
 ```cmd
 git clone https://github.com/Shivank19/CXR-Sentry.git
@@ -275,11 +269,11 @@ For the generator, prepare a local manifest with one row per study containing `s
 
 The published result files are reporting artifacts, not a complete runnable checkpoint and handoff bundle. Retrieve the original model checkpoints, fixed data partitions, participant label files, sampling settings and verifier artifacts through the approved project data-sharing process.
 
-### 1. Prepare the data and verifier inputs (P2)
+### 1. Prepare the data and verifier inputs (Samarth)
 
-Follow the [Participant 2 report](docs/report_person2.md) for numbered script order, original local directory requirements and the two-phase verifier workflow. Scripts 1–18 prepare data, image predictions and calibration labels; scripts 40–45 require the other participants' generated/reference label handoffs. Retain the original `data/` and `outputs/` locations when executing them; `results/person2/` contains publication copies only.
+Follow the [Samarth’s report](docs/report_person2.md) for numbered script order, original local directory requirements and the two-phase verifier workflow. Scripts 1–18 prepare data, image predictions and calibration labels; scripts 40–45 require the other participants' generated/reference label handoffs. Retain the original `data/` and `outputs/` locations when executing them; `results/person2/` contains publication copies only.
 
-### 2. Train and export reports (P1)
+### 2. Train and export reports (Shivank)
 
 Example smoke-run settings, not the archived 100-epoch experiment:
 
@@ -291,15 +285,15 @@ python -m cxr_sentry.generator.export --checkpoint runs/baseline-01/best_checkpo
 
 For an image-dependence check and full generation settings, consult [generator.md](docs/generator.md).
 
-### 3. Extract labels and uncertainty (P3)
+### 3. Extract labels and uncertainty (Vedangi)
 
 Run [the sampling and uncertainty notebook](notebooks/person3_Final_Sampling_and_Uncertainty.ipynb) with the original checkpoint and manifest. It exports CheXbert labels, entropy scores and frozen sampling settings. Provide reference labels to the verifier for probability calibration and greedy labels for disagreement scoring.
 
-### 4. Complete verifier calibration and disagreement (P2)
+### 4. Complete verifier calibration and disagreement (Samarth)
 
-Run scripts 40–45 in sequence after the required label files are available. Preserve the fitted parameters and split-specific disagreement files for P4; do not refit using test outcomes.
+Run scripts 40–45 in sequence after the required label files are available. Preserve the fitted parameters and split-specific disagreement files for Shivani; do not refit using test outcomes.
 
-### 5. Evaluate and control risk (P4)
+### 5. Evaluate and control risk (Shivani)
 
 The following examples assume the original local handoff directories have been restored. Use development and risk-calibration inputs for verification before any new test evaluation.
 
@@ -313,8 +307,8 @@ See [evaluation.md](docs/evaluation.md) for the exact test-disagreement, freeze 
 ## Reproducibility and limitations
 
 - Preserve the original study assignments, checkpoint identity, preprocessing settings, calibration coefficients, sampling configuration, Git commit and artifact checksums.
-- Six original P2 verifier artifacts match the frozen P4 input checksums. Full reproduction still requires the missing original generator and CheXbert checkpoints and local handoff files.
-- A partial test run using NLL and entropy (without D) was examined before the P4 methodology freeze; the authors report that no setting changed afterward. The test set should not be described as entirely unseen before freezing.
+- Six original Samarth verifier artifacts match the frozen Shivani input checksums. Full reproduction still requires the missing original generator and CheXbert checkpoints and local handoff files.
+- A partial test run using NLL and entropy (without D) was examined before the Shivani methodology freeze; the authors report that no setting changed afterward. The test set should not be described as entirely unseen before freezing.
 - Report-derived labels are imperfect error proxies. No independent clinician or image-based ground truth establishes clinical validity.
 - One dataset, limited pathology coverage, a repetitive generator and unavailable patient identifiers limit generalizability.
 - The primary verifier uses cardiomegaly only; broader pathology verification and independent external evaluation remain future research.
@@ -328,7 +322,7 @@ See [evaluation.md](docs/evaluation.md) for the exact test-disagreement, freeze 
 | Probability calibration and disagreement sensitivity | Completed |
 | Sampling and uncertainty estimation | Completed |
 | Combined evaluation and statistical risk control | Reported |
-| Participant 2 repository integration | In progress |
+| Samarth’s repository integration | In progress |
 | Unified environment and end-to-end reproduction | Pending verification |
 | Broader verifier coverage, clinician review and external validation | Future work |
 
