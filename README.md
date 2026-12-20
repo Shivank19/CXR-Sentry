@@ -131,7 +131,8 @@ The maximum eligible finding disagreement defines the study score D. The headlin
 
 Development-only empirical midrank percentile normalization puts S and D on a common scale:
 
-$$P_{dev}(x)=\frac{N_{<x}+0.5N_{=x}}{N_{dev}},\qquad Q=\frac{P_{dev}(S)+P_{dev}(D)}{2}.$$
+$$P_{dev}(x)=\frac{N_{\lt x}+0.5N_{=x}}{N_{dev}},\qquad Q=\frac{P_{dev}(S)+P_{dev}(D)}{2}$$
+
 
 The evaluation defines a report-level error when at least one selected finding (atelectasis, cardiomegaly, consolidation, edema or pleural effusion) is unsupported or omitted relative to the reference report. Comparisons involving uncertain states are excluded from the primary definition. These CheXbert-based outcomes are **proxies**, not clinician-confirmed errors.
 
