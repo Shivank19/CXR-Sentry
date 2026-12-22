@@ -1,0 +1,6 @@
+,positive,negative,uncertain,not_mentioned,explicit_total,enough_for_calibration
+Atelectasis,24,2,12,329,26,False
+Cardiomegaly,40,247,10,70,287,True
+Consolidation,5,105,0,257,110,False
+Edema,7,36,4,320,43,False
+Pleural Effusion,11,252,2,102,263,True

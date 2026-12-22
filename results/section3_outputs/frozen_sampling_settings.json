@@ -1,0 +1,25 @@
+{
+  "sampling_tag": "t0.7_p0.90",
+  "temperature": 0.7,
+  "top_p": 0.9,
+  "top_k": 0,
+  "num_samples": 5,
+  "max_new_tokens": 128,
+  "base_seed": 42,
+  "findings": [
+    "Atelectasis",
+    "Cardiomegaly",
+    "Consolidation",
+    "Edema",
+    "Pleural Effusion"
+  ],
+  "aggregation": "mean",
+  "nli_model": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+  "chexbert": "CheXbert StanfordAIMI/RRG_scorers/chexbert.pth sha256:6550703c92d6",
+  "checkpoint_id": "iu-baseline-100ep-seed42",
+  "checkpoint_sha": "db2f4c237d4f-a3a2ee047d65",
+  "generator_commit": "46e3d8c62ec18e9d3f943da07c80e0d157cb4a28",
+  "split_source": "official split CSVs: dev.csv, prob_cal.csv, risk_cal.csv, test.csv, train.csv",
+  "excluded_generator_training_studies": 0,
+  "selected_on": "dev"
+}

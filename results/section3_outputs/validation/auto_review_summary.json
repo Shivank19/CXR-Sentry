@@ -1,0 +1,12 @@
+{
+  "dev_studies": 367,
+  "studies_with_more_than_one_cluster": 346,
+  "over_split_same_finding_labels": 273,
+  "over_split_share_of_multi_cluster_studies_pct": 78.9,
+  "over_merged_studies": 23,
+  "over_merged_pct": 6.3,
+  "over_merged_likely_clustering_error": 23,
+  "over_merged_likely_extraction_error": 0,
+  "reference_positive_labels_checked": 91,
+  "reference_positive_labels_contradicted_by_negation": 0
+}
