@@ -198,10 +198,10 @@ CXR-Sentry/
 │   ├── evaluation.md                     # Evaluation protocol
 │   ├── extra_analyses.md                 # Additional analyses
 │   ├── final_results.md                  # Reported group results
-│   └── report_person4.md                 # Evaluation report
+│   └── report_section4.md                 # Evaluation report
 ├── notebooks/
 │   ├── Section3_Final_Sampling_and_Uncertainty.ipynb
-│   └── person4_evaluation.ipynb
+│   └── section4_evaluation.ipynb
 ├── results/
 │   ├── section2/                         # Aggregate verifier results and provenance
 │   ├── section3_outputs/                 # Sampling, labels and uncertainty outputs

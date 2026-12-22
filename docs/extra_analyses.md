@@ -1,4 +1,4 @@
-# Additional analyses (Person 4)
+# Additional analyses (Section 4)
 
 Outputs in `results/section4/extra/`. Greedy report text was available only for the dev split, so the manual review uses dev.
 
