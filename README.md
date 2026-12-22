@@ -61,8 +61,8 @@ flowchart TD
 | Team member and component | Responsibility | Implementation |
 | --- | --- | --- |
 | **Shivank — Report generator** | Vision-conditioned report generation, training, inference and image-dependence analysis | [Generator guide](docs/generator.md) |
-| **Samarth — Data and verification** | Cohort preparation, image classification, probability calibration and disagreement sensitivity | [Samarth’s report](docs/report_person2.md) · [Samarth’s results](results/person2/README.md) |
-| **Vedangi — Uncertainty** | Stochastic sampling, CheXbert labeling, semantic clustering and finding-state entropy | [Sampling and uncertainty notebook](notebooks/person3_Final_Sampling_and_Uncertainty.ipynb) |
+| **Samarth — Data and verification** | Cohort preparation, image classification, probability calibration and disagreement sensitivity | [Samarth’s report](docs/report_person2.md) · [Samarth’s results](results/section2/README.md) |
+| **Vedangi — Uncertainty** | Stochastic sampling, CheXbert labeling, semantic clustering and finding-state entropy | [Sampling and uncertainty notebook](notebooks/Section3_Final_Sampling_and_Uncertainty.ipynb) |
 | **Shivani — Evaluation** | Error definitions, combined risk, budget comparisons, paired bootstrap and Learn-then-Test risk control | [Evaluation guide](docs/evaluation.md) · [Final results](docs/final_results.md) |
 
 ## Dataset
@@ -171,7 +171,7 @@ Reported test results at a 20% budget (110 reports flagged; 98 error-positive st
 
 The paired 95% confidence interval for the difference in error capture between Q and D is approximately −9 to +9 percentage points. The primary hypothesis of improvement over either individual signal is therefore not supported by this experiment. Nearly all reference-defined errors were omissions; the normal-report repetition and limited verifier coverage constrain the benefits of uncertainty estimation.
 
-Source: [test budget metrics](results/person4/budget_comparison_E_test.csv) and [final results](docs/final_results.md).
+Source: [test budget metrics](results/section4/budget_comparison_E_test.csv) and [final results](docs/final_results.md).
 
 ### Statistical risk control
 
@@ -196,22 +196,21 @@ CXR-Sentry/
 │   ├── generator.md                      # Generator documentation
 │   ├── report_person2.md                 # Dataset and verifier methodology
 │   ├── evaluation.md                     # Evaluation protocol
-│   ├── final_results.md                   # Reported group results
-│   └── report_person4.md                  # Evaluation report
+│   ├── extra_analyses.md                 # Additional analyses
+│   ├── final_results.md                  # Reported group results
+│   └── report_person4.md                 # Evaluation report
 ├── notebooks/
-│   ├── person3_Final_Sampling_and_Uncertainty.ipynb
+│   ├── Section3_Final_Sampling_and_Uncertainty.ipynb
 │   └── person4_evaluation.ipynb
 ├── results/
-│   ├── person2/                          # Aggregate verifier results and provenance
-│   └── person4/                          # Evaluation results
+│   ├── section2/                         # Aggregate verifier results and provenance
+│   ├── section3_outputs/                 # Sampling, labels and uncertainty outputs
+│   └── section4/                         # Evaluation results
 ├── src/
-│   ├── 1.*.py ... 18.*.py                # Data preparation and classifier scripts
-│   ├── 40.*.py ... 45.*.py               # Calibration and disagreement scripts
-│   ├── dataset.py                         # Dataset utilities
-│   ├── preprocessing.py                   # Image preprocessing
 │   └── cxr_sentry/
-│       ├── generator/                     # Training, generation and export
-│       └── evaluation/                    # Scoring, budgets and risk control
+│       ├── dataset/                      # Scripts 1-18 and 40-45, dataset.py, preprocessing.py
+│       ├── generator/                    # Training, generation and export
+│       └── evaluation/                   # Scoring, budgets and risk control
 ├── tests/
 │   ├── check_flan_t5_forward.py
 │   └── check_evaluation_synthetic.py
@@ -271,7 +270,7 @@ The published result files document the experiment. Reproduction uses the origin
 
 ### 1. Prepare the data and verifier inputs (Samarth)
 
-Follow [Samarth’s report](docs/report_person2.md) for numbered script order, required directory structure and the two-phase verifier workflow. Scripts 1–18 prepare data, image predictions and calibration labels; scripts 40–45 require generated and reference finding-label artifacts. Retain the original `data/` and `outputs/` locations when executing them; `results/person2/` contains published research artifacts.
+Follow [Samarth’s report](docs/report_person2.md) for numbered script order, required directory structure and the two-phase verifier workflow. Scripts 1–18 prepare data, image predictions and calibration labels; scripts 40–45 require generated and reference finding-label artifacts. Retain the original `data/` and `outputs/` locations when executing them; `results/section2/` contains published research artifacts.
 
 ### 2. Train and export reports (Shivank)
 
@@ -287,7 +286,7 @@ For an image-dependence check and full generation settings, consult [generator.m
 
 ### 3. Extract labels and uncertainty (Vedangi)
 
-Run [the sampling and uncertainty notebook](notebooks/person3_Final_Sampling_and_Uncertainty.ipynb) with the original checkpoint and manifest. It exports CheXbert labels, entropy scores and frozen sampling settings. Provide reference labels to the verifier for probability calibration and greedy labels for disagreement scoring.
+Run [the sampling and uncertainty notebook](notebooks/Section3_Final_Sampling_and_Uncertainty.ipynb) with the original checkpoint and manifest. It exports CheXbert labels, entropy scores and frozen sampling settings. Provide reference labels to the verifier for probability calibration and greedy labels for disagreement scoring.
 
 ### 4. Complete verifier calibration and disagreement (Samarth)
 

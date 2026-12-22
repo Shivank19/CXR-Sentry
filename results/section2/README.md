@@ -24,25 +24,25 @@ OOF stands for out of fold. These internal diagnostics evaluate proxy labels der
 
 | Directory / file                                             | Contents                                                     |
 | ------------------------------------------------------------ | ------------------------------------------------------------ |
-| [`dataset/split_config.json`](dataset/split_config.json)     | Cohort size, split seed, ratios, counts, and manifest checksum |
-| [`calibration/calibration_target_config.json`](calibration/calibration_target_config.json) | Eligible reference states, finding support, and primary or exploratory roles |
-| [`calibration/calibrator_parameters.json`](calibration/calibrator_parameters.json) | Exact final Platt coefficients, intercepts, and fitting metadata |
-| [`calibration/diagnostics/calibration_comparison.csv`](calibration/diagnostics/calibration_comparison.csv) | Raw versus OOF probability quality comparisons               |
-| [`calibration/diagnostics/calibration_metrics.csv`](calibration/diagnostics/calibration_metrics.csv) | Raw, in sample, OOF, and prevalence baseline metrics         |
-| [`calibration/diagnostics/calibration_diagnostics_config.json`](calibration/diagnostics/calibration_diagnostics_config.json) | Cross validation, reliability binning, and diagnostics configuration |
-| [`calibration/diagnostics/cross_validation_folds.csv`](calibration/diagnostics/cross_validation_folds.csv) | Aggregate fold support and fitted coefficients               |
-| [`calibration/diagnostics/reliability_bins.csv`](calibration/diagnostics/reliability_bins.csv) | Reliability bin statistics                                   |
-| [`calibration/diagnostics/reliability_cardiomegaly.svg`](calibration/diagnostics/reliability_cardiomegaly.svg) | Primary reliability diagram                                  |
-| [`calibration/diagnostics/reliability_pleural_effusion.svg`](calibration/diagnostics/reliability_pleural_effusion.svg) | Exploratory reliability diagram                              |
-| [`calibrated_probabilities/calibrated_probability_summary.csv`](calibrated_probabilities/calibrated_probability_summary.csv) | Aggregate probability distributions by split and finding     |
-| [`calibrated_probabilities/probability_export_config.json`](calibrated_probabilities/probability_export_config.json) | Frozen probability export settings and provenance            |
-| [`disagreement/disagreement_config.json`](disagreement/disagreement_config.json) | Score definition, eligible finding states, and aggregation rules |
-| [`disagreement/disagreement_score_summary.csv`](disagreement/disagreement_score_summary.csv) | Aggregate primary and exploratory scores for raw and calibrated outputs |
-| [`disagreement/sensitivity/disagreement_sensitivity_comparison.csv`](disagreement/sensitivity/disagreement_sensitivity_comparison.csv) | Rank correlations and review set overlap                     |
-| [`disagreement/sensitivity/disagreement_sensitivity_config.json`](disagreement/sensitivity/disagreement_sensitivity_config.json) | Development sensitivity protocol and review budget settings  |
-| [`disagreement/sensitivity/disagreement_sensitivity_summary.csv`](disagreement/sensitivity/disagreement_sensitivity_summary.csv) | Score distributions and eligible study counts for each variant |
-| [`disagreement/sensitivity/generated_finding_state_distribution.csv`](disagreement/sensitivity/generated_finding_state_distribution.csv) | Aggregate generated finding state counts                     |
-| [`reproducibility/verifier_methodology_freeze.json`](reproducibility/verifier_methodology_freeze.json) | Original methodology and artifact SHA 256 records            |
+| [`splits/split_config.json`](splits/split_config.json)     | Cohort size, split seed, ratios, counts, and manifest checksum |
+| [`verifier/calibration/calibration_target_config.json`](verifier/calibration/calibration_target_config.json) | Eligible reference states, finding support, and primary or exploratory roles |
+| [`verifier/calibration/calibrator_parameters.json`](verifier/calibration/calibrator_parameters.json) | Exact final Platt coefficients, intercepts, and fitting metadata |
+| [`verifier/calibration/diagnostics/calibration_comparison.csv`](verifier/calibration/diagnostics/calibration_comparison.csv) | Raw versus OOF probability quality comparisons               |
+| [`verifier/calibration/diagnostics/calibration_metrics.csv`](verifier/calibration/diagnostics/calibration_metrics.csv) | Raw, in sample, OOF, and prevalence baseline metrics         |
+| [`verifier/calibration/diagnostics/calibration_diagnostics_config.json`](verifier/calibration/diagnostics/calibration_diagnostics_config.json) | Cross validation, reliability binning, and diagnostics configuration |
+| [`verifier/calibration/diagnostics/cross_validation_folds.csv`](verifier/calibration/diagnostics/cross_validation_folds.csv) | Aggregate fold support and fitted coefficients               |
+| [`verifier/calibration/diagnostics/reliability_bins.csv`](verifier/calibration/diagnostics/reliability_bins.csv) | Reliability bin statistics                                   |
+| [`verifier/calibration/diagnostics/reliability_cardiomegaly.svg`](verifier/calibration/diagnostics/reliability_cardiomegaly.svg) | Primary reliability diagram                                  |
+| [`verifier/calibration/diagnostics/reliability_pleural_effusion.svg`](verifier/calibration/diagnostics/reliability_pleural_effusion.svg) | Exploratory reliability diagram                              |
+| [`verifier/calibrated_probabilities/calibrated_probability_summary.csv`](verifier/calibrated_probabilities/calibrated_probability_summary.csv) | Aggregate probability distributions by split and finding     |
+| [`verifier/calibrated_probabilities/probability_export_config.json`](verifier/calibrated_probabilities/probability_export_config.json) | Frozen probability export settings and provenance            |
+| [`verifier/disagreement/disagreement_config.json`](verifier/disagreement/disagreement_config.json) | Score definition, eligible finding states, and aggregation rules |
+| [`verifier/disagreement/disagreement_score_summary.csv`](verifier/disagreement/disagreement_score_summary.csv) | Aggregate primary and exploratory scores for raw and calibrated outputs |
+| [`verifier/disagreement/sensitivity/disagreement_sensitivity_comparison.csv`](verifier/disagreement/sensitivity/disagreement_sensitivity_comparison.csv) | Rank correlations and review set overlap                     |
+| [`verifier/disagreement/sensitivity/disagreement_sensitivity_config.json`](verifier/disagreement/sensitivity/disagreement_sensitivity_config.json) | Development sensitivity protocol and review budget settings  |
+| [`verifier/disagreement/sensitivity/disagreement_sensitivity_summary.csv`](verifier/disagreement/sensitivity/disagreement_sensitivity_summary.csv) | Score distributions and eligible study counts for each variant |
+| [`verifier/disagreement/sensitivity/generated_finding_state_distribution.csv`](verifier/disagreement/sensitivity/generated_finding_state_distribution.csv) | Aggregate generated finding state counts                     |
+| [`verifier/verifier_methodology_freeze.json`](verifier/verifier_methodology_freeze.json) | Original methodology and artifact SHA 256 records            |
 
 ## Provenance and reproduction
 

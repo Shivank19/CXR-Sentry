@@ -42,9 +42,9 @@ data/iu/
 
 The commands use example paths relative to the repository root. Substitute the actual manifest, image root, and run directory as needed. Use a fresh run directory for each training run and a distinct checkpoint ID for each model you export.
 
-The first run downloads any missing pretrained weights into the libraries’ default caches.
+The first run downloads any missing pretrained weights into the libraries' default caches.
 
-Keep real data, model caches, checkpoints, and run outputs out of Git. Use the team’s shared storage to hand off a trained checkpoint and its exports.
+Keep real data, model caches, checkpoints, and run outputs out of Git. Use the team's shared storage to hand off a trained checkpoint and its exports.
 
 ## Train and plot
 
@@ -78,7 +78,7 @@ The export columns are `study_id`, `split`, `generated_text`, `checkpoint_id`, `
 
 ## Evaluate image dependence
 
-The selected split needs at least two studies. Each study’s reference text stays fixed while the script compares its own image, a different study’s image, and a constant normalized input. It reports token-weighted reference NLL and how often the greedy draft changes relative to the matched image.
+The selected split needs at least two studies. Each study's reference text stays fixed while the script compares its own image, a different study's image, and a constant normalized input. It reports token-weighted reference NLL and how often the greedy draft changes relative to the matched image.
 
 ```text
 python -m cxr_sentry.generator.evaluate_image_dependence --checkpoint runs/baseline-01/best_checkpoint --manifest data/iu/manifest.csv --image-root data/iu/images --split test --output runs/baseline-01/image_dependence_test.csv --device cpu --max-new-tokens 128 --seed 42

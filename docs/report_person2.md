@@ -44,7 +44,7 @@ The final group cohort contains **3,669 studies**, partitioned using seed `5526`
 
 ![Dataset partition sizes](figures/03_partition_sizes.png)
 
-Splits are grouped by `study_id`; patient-level independence is not verified. The original split configuration and manifest checksum are retained in [`split_config.json`](../results/person2/dataset/split_config.json).
+Splits are grouped by `study_id`; patient-level independence is not verified. The original split configuration and manifest checksum are retained in [`split_config.json`](../results/section2/splits/split_config.json).
 
 ## 4. Image verifier
 
@@ -70,7 +70,7 @@ $$p_j = \sigma(a_j z_j+b_j), \qquad \sigma(x)=\frac{1}{1+e^{-x}}$$
 | Cardiomegaly | 0.474760 | -1.077951 |
 | Pleural effusion | 0.995901 | -2.607201 |
 
-Both final calibrators converged. The exact coefficients are stored in [`calibrator_parameters.json`](../results/person2/calibration/calibrator_parameters.json); the rounded values above are for presentation only.
+Both final calibrators converged. The exact coefficients are stored in [`calibrator_parameters.json`](../results/section2/verifier/calibration/calibrator_parameters.json); the rounded values above are for presentation only.
 
 ### Internal calibration diagnostics
 
@@ -87,7 +87,7 @@ Five-fold stratified out-of-fold (OOF) diagnostics use seed `42`. Reliability di
 
 ![Brier score comparison](figures/06_brier.png)
 
-[Reliability: cardiomegaly](figures/18_reliability_cardiomegaly.png) · [Reliability: pleural effusion](figures/18_reliability_pleural_effusion.png) · [Full calibration metrics](../results/person2/calibration/diagnostics/calibration_metrics.csv)
+[Reliability: cardiomegaly](figures/18_reliability_cardiomegaly.png) · [Reliability: pleural effusion](figures/18_reliability_pleural_effusion.png) · [Full calibration metrics](../results/section2/verifier/calibration/diagnostics/calibration_metrics.csv)
 
 Calibration improved internal probability-quality metrics for both findings. These OOF diagnostics are distinct from the final export, which applies the calibrators fitted on the full probability-calibration partition to all non-test studies. Probability estimates on `prob_cal` in that export are in-sample, not OOF.
 
@@ -149,7 +149,7 @@ All original Participant 2 scripts retain their filenames under [`src/`](../src/
 | `44.analyze_disagreement_sensitivity.py` | Development ranking and review-set sensitivity |
 | `45.freeze_verifier_methodology.py` | Freeze methodology and artifact checksums |
 
-Run from the repository root using a compatible environment. Execute scripts 1–17 in numeric order after obtaining the raw dataset and required metadata; then supply the original Participant 1 greedy outputs and Participant 3 CheXbert handoffs before script 18 and scripts 40–45. Keep the original `data/` and `outputs/` paths for execution; the published `results/person2/` files are documentation copies, not runtime inputs. Do not rerun the frozen experiment in place or overwrite existing group artifacts. The verifier scripts select XPU when available and may fall back to CPU; confirm the desired device before inference.
+Run from the repository root using a compatible environment. Execute scripts 1–17 in numeric order after obtaining the raw dataset and required metadata; then supply the original Participant 1 greedy outputs and Participant 3 CheXbert handoffs before script 18 and scripts 40–45. Keep the original `data/` and `outputs/` paths for execution; the published `results/section2/` files are documentation copies, not runtime inputs. Do not rerun the frozen experiment in place or overwrite existing group artifacts. The verifier scripts select XPU when available and may fall back to CPU; confirm the desired device before inference.
 
 ## 8. Group integration and reproducibility
 
@@ -165,4 +165,4 @@ Participant 2's original scoring scripts exclude `test`. Participant 4 computes 
 - Complete reproduction requires local datasets, participant handoffs, and model checkpoints; the exact original classifier weight-file fingerprint was not established in the verifier freeze.
 - Future work: independently adjudicate findings, expand calibration support, validate on an external cohort, and assess additional verifier findings under a separately specified protocol.
 
-**Results:** [Participant 2 result guide](../results/person2/README.md) · [Calibration and disagreement methodology freeze](../results/person2/reproducibility/verifier_methodology_freeze.json)
+**Results:** [Participant 2 result guide](../results/section2/README.md) · [Calibration and disagreement methodology freeze](../results/section2/verifier/verifier_methodology_freeze.json)
