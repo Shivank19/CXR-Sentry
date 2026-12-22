@@ -1,6 +1,6 @@
 # Final results: hallucination-aware review prioritization (Person 4)
 
-All scores come from the frozen pipeline (`results/person4_methodology_freeze.json`, created before test D was computed). Percentiles were fitted on dev only; test was evaluated once. Before the freeze, a partial test run (NLL, semantic entropy, finding entropy; no image disagreement) was seen; no setting was changed afterwards.
+All scores come from the frozen pipeline (`results/person4/person4_methodology_freeze.json`, created before test D was computed). Percentiles were fitted on dev only; test was evaluated once. Before the freeze, a partial test run (NLL, semantic entropy, finding entropy; no image disagreement) was seen; no setting was changed afterwards.
 
 ## Setup in brief
 - Error E (per study): any of five findings (atelectasis, cardiomegaly, consolidation, edema, pleural effusion) that the greedy draft states as present while the reference denies or omits it (unsupported), or that the reference states as present while the draft denies or omits it (omission). Uncertain statements are excluded. Labels: CheXbert on reference and draft reports.
