@@ -22,7 +22,7 @@ flowchart TD
     J[CheXbert greedy report labels] --> K[Imageâ€“report disagreement]
     I --> K
     K --> L[Development sensitivity analysis and methodology freeze]
-    L --> M[Participant 4 evaluation]
+    L --> M[Section 4 evaluation]
 ```
 
 ## 3. Dataset preparation
@@ -153,9 +153,9 @@ Run from the repository root using a compatible environment. Execute scripts 1â€
 
 ## 8. Group integration and reproducibility
 
-Participant 1 supplies greedy reports; Participant 3 supplies reference and greedy CheXbert labels. Participant 2 provides the frozen calibrators and split-specific disagreement scores to Participant 4. All six original verifier handoff checksums in the group evaluation freeze (four non-test disagreement CSVs, the disagreement summary and the calibrator parameters) match the artifacts in the supplied Participant 2 archive.
+Participant 1 supplies greedy reports; Participant 3 supplies reference and greedy CheXbert labels. Participant 2 provides the frozen calibrators and split-specific disagreement scores to Section 4. All six original verifier handoff checksums in the group evaluation freeze (four non-test disagreement CSVs, the disagreement summary and the calibrator parameters) match the artifacts in the supplied Participant 2 archive.
 
-Participant 2's original scoring scripts exclude `test`. Participant 4 computes test disagreement using the frozen coefficients and the same disagreement rule, without refitting. See the [group evaluation report](report_person4.md) for held-out results. Its reported 20% test error capture is 0.510 for both image disagreement and the primary combined score. That is a downstream group result, not an independent Participant 2 experiment. The evaluation report also discloses partial test exposure to NLL and uncertainty signals before its freeze.
+Participant 2's original scoring scripts exclude `test`. Section 4 computes test disagreement using the frozen coefficients and the same disagreement rule, without refitting. See the [group evaluation report](report_section4.md) for held-out results. Its reported 20% test error capture is 0.510 for both image disagreement and the primary combined score. That is a downstream group result, not an independent Participant 2 experiment. The evaluation report also discloses partial test exposure to NLL and uncertainty signals before its freeze.
 
 ## 9. Limitations and future work
 

@@ -1,4 +1,4 @@
-# Hallucination Assessment and Combined Evaluation (Person 4 section)
+# Hallucination Assessment and Combined Evaluation (Section 4)
 
 
 ## Overview
