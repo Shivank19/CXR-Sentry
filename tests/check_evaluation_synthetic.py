@@ -1,4 +1,4 @@
-﻿"""Synthetic end-to-end check of the evaluation module (no real data)."""
+"""Synthetic end-to-end check of the evaluation module (no real data)."""
 import json, subprocess, sys, tempfile
 from pathlib import Path
 import numpy as np, pandas as pd
