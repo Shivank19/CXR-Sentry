@@ -11,7 +11,7 @@ CXR-Sentry investigates whether **semantic uncertainty and independently calibra
 
 Developed as a collaborative Machine Learning for Healthcare research project, the system prioritizes review rather than replacing routine radiologist assessment. It is a research prototype, not a clinically validated diagnostic system.
 
-[Overview](#research-overview) · [Architecture](#system-architecture) · [Team](#team-members-and-research-contributions) · [Dataset](#dataset) · [Methodology](#methodology) · [Results](#experimental-results) · [Repository](#repository-structure) · [Setup](#installation) · [Reproduction](#reproducing-the-experiment) · [Limitations](#reproducibility-and-limitations) · [References](#references)
+[Overview](#research-overview) · [Architecture](#system-architecture) · [Team](#team-members-and-research-contributions) · [Dataset](#dataset) · [Methodology](#methodology) · [Results](#experimental-results) · [Repository](#repository-structure) · [Setup](#installation) · [Reproduction](#reproducing-the-experiment) · [Limitations](#reproducibility-and-limitations) · [Future Work](#future-work) · [References](#references)
 
 ## Research overview
 
@@ -133,7 +133,6 @@ Development-only empirical midrank percentile normalization puts S and D on a co
 
 $$P_{dev}(x)=\frac{N_{\lt x}+0.5N_{=x}}{N_{dev}},\qquad Q=\frac{P_{dev}(S)+P_{dev}(D)}{2}$$
 
-
 The evaluation defines a report-level error when at least one selected finding (atelectasis, cardiomegaly, consolidation, edema or pleural effusion) is unsupported or omitted relative to the reference report. Comparisons involving uncertain states are excluded from the primary definition. These CheXbert-based outcomes are **proxies**, not clinician-confirmed errors.
 
 Methods are evaluated at 10%, 20% and 30% additional-review budgets, with 20% primary. Metrics include error capture, warning precision, residual risk and average precision. Paired study-level bootstrap intervals use 1,000 repetitions. A fixed-sequence exact binomial test on `risk_cal` evaluates candidate risk-control thresholds derived from development score quantiles.
@@ -142,7 +141,7 @@ Methods are evaluated at 10%, 20% and 30% additional-review budgets, with 20% pr
 
 ### Generator and image dependence
 
-The archived 100-epoch generator experiment reports development loss decreasing from **2.3626** to **1.3144**. Reference-token NLL is lower with matched images (1.3144) than shuffled images (1.3373) or constant inputs (1.3586). This supports image dependence but does not establish clinical correctness.
+The original 100-epoch generator experiment reports development loss decreasing from **2.3626** to **1.3144**. Reference-token NLL is lower with matched images (1.3144) than shuffled images (1.3373) or constant inputs (1.3586). This supports image dependence but does not establish clinical correctness.
 
 ### Probability calibration
 
@@ -188,7 +187,7 @@ All three observed test rates are below their respective targets. The risk-contr
 
 ## Repository structure
 
-The layout below includes the planned Samarth’s additions from the accompanying MLH archive. The links to Samarth’s documentation become active after those files are copied into place.
+The repository layout organizes documentation, notebooks, research results, source code and tests. Paths below describe the intended research artifact layout; documentation links require the corresponding files to be present.
 
 ```text
 CXR-Sentry/
@@ -208,8 +207,8 @@ CXR-Sentry/
 ├── src/
 │   ├── 1.*.py ... 18.*.py                # Data preparation and classifier scripts
 │   ├── 40.*.py ... 45.*.py               # Calibration and disagreement scripts
-│   ├── dataset.py                         # Samarth dataset utilities
-│   ├── preprocessing.py                   # Samarth image preprocessing
+│   ├── dataset.py                         # Dataset utilities
+│   ├── preprocessing.py                   # Image preprocessing
 │   └── cxr_sentry/
 │       ├── generator/                     # Training, generation and export
 │       └── evaluation/                    # Scoring, budgets and risk control
@@ -247,7 +246,7 @@ CXR-Sentry/
 
 ## Installation
 
-The shared generator workflow documents Python 3.13 and CPU/CUDA examples. Samarth's original verifier environment is accelerator-specific; consult its report before running those scripts. A single fresh environment covering all participant modules has not yet been independently verified.
+The generator workflow uses Python 3.13 and supports CPU/CUDA configurations. The verifier uses an accelerator-specific environment; consult [the verifier documentation](docs/report_person2.md) for its requirements. The documented setup covers the generator workflow; end-to-end environment compatibility is outside the scope of the reported verification.
 
 ```cmd
 git clone https://github.com/Shivank19/CXR-Sentry.git
@@ -268,15 +267,15 @@ For the generator, prepare a local manifest with one row per study containing `s
 
 ## Reproducing the experiment
 
-The published result files are reporting artifacts, not a complete runnable checkpoint and handoff bundle. Retrieve the original model checkpoints, fixed data partitions, participant label files, sampling settings and verifier artifacts through the approved project data-sharing process.
+The published result files document the experiment. Reproduction uses the original model checkpoints, fixed data partitions, finding-label artifacts, sampling settings and verifier artifacts, obtained through the approved research data-sharing process.
 
 ### 1. Prepare the data and verifier inputs (Samarth)
 
-Follow the [Samarth’s report](docs/report_person2.md) for numbered script order, original local directory requirements and the two-phase verifier workflow. Scripts 1–18 prepare data, image predictions and calibration labels; scripts 40–45 require the other participants' generated/reference label handoffs. Retain the original `data/` and `outputs/` locations when executing them; `results/person2/` contains publication copies only.
+Follow [Samarth’s report](docs/report_person2.md) for numbered script order, required directory structure and the two-phase verifier workflow. Scripts 1–18 prepare data, image predictions and calibration labels; scripts 40–45 require generated and reference finding-label artifacts. Retain the original `data/` and `outputs/` locations when executing them; `results/person2/` contains published research artifacts.
 
 ### 2. Train and export reports (Shivank)
 
-Example smoke-run settings, not the archived 100-epoch experiment:
+Quick-start configuration (three epochs on CPU). Use the original 100-epoch configuration to reproduce the reported generator experiment:
 
 ```cmd
 python -m cxr_sentry.generator.train --manifest data/iu/manifest.csv --image-root data/iu/images --run-dir runs/baseline-01 --device cpu --epochs 3 --batch-size 2 --learning-rate 0.0001 --seed 42
@@ -296,7 +295,7 @@ Run scripts 40–45 in sequence after the required label files are available. Pr
 
 ### 5. Evaluate and control risk (Shivani)
 
-The following examples assume the original local handoff directories have been restored. Use development and risk-calibration inputs for verification before any new test evaluation.
+The following commands use the original evaluation input directory structure. Use development and risk-calibration inputs for verification before any new test evaluation.
 
 ```cmd
 python -m cxr_sentry.evaluation.run_eval --handoff handoff_person4 --disagreement-dir outputs/verifier/disagreement --out runs/evaluation/dev --split dev
@@ -308,24 +307,21 @@ See [evaluation.md](docs/evaluation.md) for the exact test-disagreement, freeze 
 ## Reproducibility and limitations
 
 - Preserve the original study assignments, checkpoint identity, preprocessing settings, calibration coefficients, sampling configuration, Git commit and artifact checksums.
-- Six original Samarth verifier artifacts match the frozen Shivani input checksums. Full reproduction still requires the missing original generator and CheXbert checkpoints and local handoff files.
-- A partial test run using NLL and entropy (without D) was examined before the Shivani methodology freeze; the authors report that no setting changed afterward. The test set should not be described as entirely unseen before freezing.
+- Six original verifier artifacts match the frozen evaluation input checksums. Full reproduction requires access to the original generator and CheXbert checkpoints and intermediate research artifacts, which are not included in the supplied repository materials.
+- An initial test evaluation using NLL and entropy (without D) was examined before the evaluation methodology freeze; the authors report that no setting changed afterward. The test set should not be described as entirely unseen before freezing.
 - Report-derived labels are imperfect error proxies. No independent clinician or image-based ground truth establishes clinical validity.
 - One dataset, limited pathology coverage, a repetitive generator and unavailable patient identifiers limit generalizability.
-- The primary verifier uses cardiomegaly only; broader pathology verification and independent external evaluation remain future research.
+- The primary verifier uses cardiomegaly only, limiting the scope of image-based verification.
 
-## Project status and future work
+## Future work
 
-| Research milestone | Status |
-| --- | --- |
-| Data preparation and fixed splits | Completed |
-| Generator training and image-dependence experiment | Reported |
-| Probability calibration and disagreement sensitivity | Completed |
-| Sampling and uncertainty estimation | Completed |
-| Combined evaluation and statistical risk control | Reported |
-| Samarth’s repository integration | In progress |
-| Unified environment and end-to-end reproduction | Pending verification |
-| Broader verifier coverage, clinician review and external validation | Future work |
+The completed retrospective experiment provides a foundation for further research in risk-aware radiology report generation and review prioritization. Potential extensions include:
+
+- **Broader pathology verification:** Extend independently calibrated image verification beyond cardiomegaly to additional clinically relevant findings.
+- **Clinician-led evaluation:** Compare reference-defined error proxies with independent expert assessments of generated reports.
+- **External validation:** Evaluate generalizability across independent datasets, institutions and patient populations.
+- **Report generation improvements:** Investigate approaches that reduce repetitive normal reports and improve finding coverage.
+- **Uncertainty and risk modeling:** Explore alternative sampling, uncertainty estimation and score-combination methods, with independent evaluation of their incremental value.
 
 ## References
 
@@ -340,6 +336,6 @@ See [evaluation.md](docs/evaluation.md) for the exact test-disagreement, freeze 
 
 Use focused branches and pull requests. Include verification commands and document changes to methodology or input contracts. Do not silently replace results from the original experiment with results from a different cohort or generator checkpoint.
 
-Keep datasets, checkpoints, local handoff files, credentials and intermediate outputs out of Git. Review existing study-level results and notebook outputs against source-data redistribution conditions before public release. No project license is specified in the supplied shared-repository snapshot; third-party code, weights and data remain subject to their respective terms.
+Keep datasets, checkpoints, intermediate research artifacts, credentials and intermediate outputs out of Git. Review existing study-level results and notebook outputs against source-data redistribution conditions before public release. Consult the applicable repository and third-party licensing terms before redistributing code, weights or data. The supplied repository materials do not specify a project license.
 
 For issues and contributions, use the [CXR-Sentry repository](https://github.com/Shivank19/CXR-Sentry).
