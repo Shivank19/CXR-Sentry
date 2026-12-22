@@ -62,7 +62,7 @@ flowchart TD
 | --- | --- | --- |
 | **Shivank — Report generator** | Vision-conditioned report generation, training, inference and image-dependence analysis | [Generator guide](docs/generator.md) |
 | **Samarth — Data and verification** | Cohort preparation, image classification, probability calibration and disagreement sensitivity | [Samarth’s report](docs/report_person2.md) · [Samarth’s results](results/section2/README.md) |
-| **Vedangi — Uncertainty** | Stochastic sampling, CheXbert labeling, semantic clustering and finding-state entropy | [Sampling and uncertainty notebook](notebooks/person3_Final_Sampling_and_Uncertainty.ipynb) |
+| **Vedangi — Uncertainty** | Stochastic sampling, CheXbert labeling, semantic clustering and finding-state entropy | [Sampling and uncertainty notebook](notebooks/Section3_Final_Sampling_and_Uncertainty.ipynb) |
 | **Shivani — Evaluation** | Error definitions, combined risk, budget comparisons, paired bootstrap and Learn-then-Test risk control | [Evaluation guide](docs/evaluation.md) · [Final results](docs/final_results.md) |
 
 ## Dataset
@@ -196,22 +196,21 @@ CXR-Sentry/
 │   ├── generator.md                      # Generator documentation
 │   ├── report_person2.md                 # Dataset and verifier methodology
 │   ├── evaluation.md                     # Evaluation protocol
-│   ├── final_results.md                   # Reported group results
-│   └── report_person4.md                  # Evaluation report
+│   ├── extra_analyses.md                 # Additional analyses
+│   ├── final_results.md                  # Reported group results
+│   └── report_person4.md                 # Evaluation report
 ├── notebooks/
-│   ├── person3_Final_Sampling_and_Uncertainty.ipynb
+│   ├── Section3_Final_Sampling_and_Uncertainty.ipynb
 │   └── person4_evaluation.ipynb
 ├── results/
-│   ├── person2/                          # Aggregate verifier results and provenance
-│   └── person4/                          # Evaluation results
+│   ├── section2/                         # Aggregate verifier results and provenance
+│   ├── section3_outputs/                 # Sampling, labels and uncertainty outputs
+│   └── section4/                         # Evaluation results
 ├── src/
-│   ├── 1.*.py ... 18.*.py                # Data preparation and classifier scripts
-│   ├── 40.*.py ... 45.*.py               # Calibration and disagreement scripts
-│   ├── dataset.py                         # Dataset utilities
-│   ├── preprocessing.py                   # Image preprocessing
 │   └── cxr_sentry/
-│       ├── generator/                     # Training, generation and export
-│       └── evaluation/                    # Scoring, budgets and risk control
+│       ├── dataset/                      # Scripts 1-18 and 40-45, dataset.py, preprocessing.py
+│       ├── generator/                    # Training, generation and export
+│       └── evaluation/                   # Scoring, budgets and risk control
 ├── tests/
 │   ├── check_flan_t5_forward.py
 │   └── check_evaluation_synthetic.py
@@ -287,7 +286,7 @@ For an image-dependence check and full generation settings, consult [generator.m
 
 ### 3. Extract labels and uncertainty (Vedangi)
 
-Run [the sampling and uncertainty notebook](notebooks/person3_Final_Sampling_and_Uncertainty.ipynb) with the original checkpoint and manifest. It exports CheXbert labels, entropy scores and frozen sampling settings. Provide reference labels to the verifier for probability calibration and greedy labels for disagreement scoring.
+Run [the sampling and uncertainty notebook](notebooks/Section3_Final_Sampling_and_Uncertainty.ipynb) with the original checkpoint and manifest. It exports CheXbert labels, entropy scores and frozen sampling settings. Provide reference labels to the verifier for probability calibration and greedy labels for disagreement scoring.
 
 ### 4. Complete verifier calibration and disagreement (Samarth)
 
