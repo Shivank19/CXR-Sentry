@@ -1,4 +1,4 @@
-﻿# Person 4: hallucination assessment and combined evaluation
+# Person 4: hallucination assessment and combined evaluation
 
 Code: `src/cxr_sentry/evaluation/` (`errors.py`, `scoring.py`, `budget.py`, `run_eval.py`, `risk_control.py`, `test_disagreement.py`, `freeze.py`). Results and conclusions: `docs/final_results.md`.
 
