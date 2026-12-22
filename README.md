@@ -61,7 +61,7 @@ flowchart TD
 | Team member and component | Responsibility | Implementation |
 | --- | --- | --- |
 | **Shivank — Report generator** | Vision-conditioned report generation, training, inference and image-dependence analysis | [Generator guide](docs/generator.md) |
-| **Samarth — Data and verification** | Cohort preparation, image classification, probability calibration and disagreement sensitivity | [Samarth’s report](docs/report_person2.md) · [Samarth’s results](results/person2/README.md) |
+| **Samarth — Data and verification** | Cohort preparation, image classification, probability calibration and disagreement sensitivity | [Samarth’s report](docs/report_person2.md) · [Samarth’s results](results/section2/README.md) |
 | **Vedangi — Uncertainty** | Stochastic sampling, CheXbert labeling, semantic clustering and finding-state entropy | [Sampling and uncertainty notebook](notebooks/person3_Final_Sampling_and_Uncertainty.ipynb) |
 | **Shivani — Evaluation** | Error definitions, combined risk, budget comparisons, paired bootstrap and Learn-then-Test risk control | [Evaluation guide](docs/evaluation.md) · [Final results](docs/final_results.md) |
 
@@ -171,7 +171,7 @@ Reported test results at a 20% budget (110 reports flagged; 98 error-positive st
 
 The paired 95% confidence interval for the difference in error capture between Q and D is approximately −9 to +9 percentage points. The primary hypothesis of improvement over either individual signal is therefore not supported by this experiment. Nearly all reference-defined errors were omissions; the normal-report repetition and limited verifier coverage constrain the benefits of uncertainty estimation.
 
-Source: [test budget metrics](results/person4/budget_comparison_E_test.csv) and [final results](docs/final_results.md).
+Source: [test budget metrics](results/section4/budget_comparison_E_test.csv) and [final results](docs/final_results.md).
 
 ### Statistical risk control
 
@@ -271,7 +271,7 @@ The published result files document the experiment. Reproduction uses the origin
 
 ### 1. Prepare the data and verifier inputs (Samarth)
 
-Follow [Samarth’s report](docs/report_person2.md) for numbered script order, required directory structure and the two-phase verifier workflow. Scripts 1–18 prepare data, image predictions and calibration labels; scripts 40–45 require generated and reference finding-label artifacts. Retain the original `data/` and `outputs/` locations when executing them; `results/person2/` contains published research artifacts.
+Follow [Samarth’s report](docs/report_person2.md) for numbered script order, required directory structure and the two-phase verifier workflow. Scripts 1–18 prepare data, image predictions and calibration labels; scripts 40–45 require generated and reference finding-label artifacts. Retain the original `data/` and `outputs/` locations when executing them; `results/section2/` contains published research artifacts.
 
 ### 2. Train and export reports (Shivank)
 

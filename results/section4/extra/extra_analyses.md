@@ -1,6 +1,6 @@
 # Additional analyses (Person 4)
 
-Outputs in `results/person4/extra/`. Greedy report text was available only for the dev split, so the manual review uses dev.
+Outputs in `results/section4/extra/`. Greedy report text was available only for the dev split, so the manual review uses dev.
 
 ## Uncertain statements counted as omissions (proposal, Section 4.6)
 `uncertain_as_omission_20pct.csv`. The generator never writes an uncertain finding: no study has an uncertain generated statement about a reference-positive finding. E and E_with_uncertain are therefore identical on dev, risk_cal and test, and every number is unchanged (test: Q 0.510, D 0.510, NLL 0.490).
