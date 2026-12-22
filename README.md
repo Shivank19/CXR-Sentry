@@ -194,7 +194,7 @@ CXR-Sentry/
 ├── docs/
 │   ├── figures/                          # Experimental figures
 │   ├── generator.md                      # Generator documentation
-│   ├── report_person2.md                 # Dataset and verifier methodology
+│   ├── report_section2.md                 # Dataset and verifier methodology
 │   ├── evaluation.md                     # Evaluation protocol
 │   ├── extra_analyses.md                 # Additional analyses
 │   ├── final_results.md                  # Reported group results
