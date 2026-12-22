@@ -60,10 +60,10 @@ flowchart TD
 
 | Team member and component | Responsibility | Implementation |
 | --- | --- | --- |
-| **Shivank — Report generator** | Vision-conditioned report generation, training, inference and image-dependence analysis | [Generator guide](docs/generator.md) |
-| **Samarth — Data and verification** | Cohort preparation, image classification, probability calibration and disagreement sensitivity | [Samarth’s report](docs/report_person2.md) · [Samarth’s results](results/section2/README.md) |
-| **Vedangi — Uncertainty** | Stochastic sampling, CheXbert labeling, semantic clustering and finding-state entropy | [Sampling and uncertainty notebook](notebooks/Section3_Final_Sampling_and_Uncertainty.ipynb) |
-| **Shivani — Evaluation** | Error definitions, combined risk, budget comparisons, paired bootstrap and Learn-then-Test risk control | [Evaluation guide](docs/evaluation.md) · [Final results](docs/final_results.md) |
+| **Shivank: Report generator** | Vision-conditioned report generation, training, inference and image-dependence analysis | [Generator guide](docs/generator.md) |
+| **Samarth: Data and verification** | Cohort preparation, image classification, probability calibration and disagreement sensitivity | [Samarth’s report](docs/report_person2.md) · [Samarth’s results](results/section2/README.md) |
+| **Vedangi: Uncertainty** | Stochastic sampling, CheXbert labeling, semantic clustering and finding-state entropy | [Sampling and uncertainty notebook](notebooks/Section3_Final_Sampling_and_Uncertainty.ipynb) |
+| **Shivani: Evaluation** | Error definitions, combined risk, budget comparisons, paired bootstrap and Learn-then-Test risk control | [Evaluation guide](docs/evaluation.md) · [Final results](docs/final_results.md) |
 
 ## Dataset
 
