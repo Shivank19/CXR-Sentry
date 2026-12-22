@@ -1,4 +1,4 @@
-﻿# Final results: hallucination-aware review prioritization (Person 4)
+# Final results: hallucination-aware review prioritization (Person 4)
 
 All scores come from the frozen pipeline (`results/person4_methodology_freeze.json`, created before test D was computed). Percentiles were fitted on dev only; test was evaluated once. Before the freeze, a partial test run (NLL, semantic entropy, finding entropy; no image disagreement) was seen; no setting was changed afterwards.
 
